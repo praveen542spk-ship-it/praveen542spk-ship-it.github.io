@@ -304,21 +304,7 @@ document.addEventListener('DOMContentLoaded', () => {
       );
     }
 
-    // Section 4: Creative Process portrait parallax + row stagger
-    const processImg = document.querySelector('.process-portrait-sticky img');
-    if (processImg) {
-      gsap.to(processImg, {
-        yPercent: -8,
-        ease: 'none',
-        scrollTrigger: {
-          trigger: '.process-section',
-          start: 'top bottom',
-          end: 'bottom top',
-          scrub: true
-        }
-      });
-    }
-
+    // Editorial list rows stagger (Projects Archive page)
     const processRows = document.querySelectorAll('.process-row');
     if (processRows.length) {
       gsap.from(processRows, {
@@ -427,58 +413,7 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   /* --------------------------------------------------------------------------
-     8. SECTION 8 — TESTIMONIALS CAROUSEL SWITCHER
-     -------------------------------------------------------------------------- */
-  const testimonials = [
-    {
-      quote: 'Praveen approaches full-stack architecture with an uncommon eye for visual rhythm and user psychology. His ability to turn complex workflows into sharp, responsive interfaces stands out immediately.',
-      author: 'Arjun Menon',
-      role: 'Full-Stack Engineering Mentor · CodeAlpha Cohort'
-    },
-    {
-      quote: 'From Kanban application tracking pipelines to Python voice automation, he consistently delivers production-ready builds with clean code discipline and unmistakable aesthetic precision.',
-      author: 'Karthik Subramanian',
-      role: 'Product Design Lead · Peer Collaboration'
-    },
-    {
-      quote: 'A rare blend of computer science rigor and editorial art direction. Every component feels intentional, fast, and crafted to the pixel.',
-      author: 'Divya Krishnan',
-      role: 'Technical Project Reviewer · Web Systems'
-    }
-  ];
-
-  let activeTestimonial = 0;
-  const quoteEl = document.getElementById('testimonial-quote');
-  const authorEl = document.getElementById('testimonial-author');
-  const roleEl = document.getElementById('testimonial-role');
-  const prevQuoteBtn = document.getElementById('testimonial-prev');
-  const nextQuoteBtn = document.getElementById('testimonial-next');
-
-  const renderTestimonial = (idx) => {
-    if (!quoteEl || !authorEl || !roleEl) return;
-    quoteEl.style.opacity = '0';
-    setTimeout(() => {
-      const item = testimonials[idx];
-      quoteEl.textContent = item.quote;
-      authorEl.textContent = item.author;
-      roleEl.textContent = item.role;
-      quoteEl.style.opacity = '1';
-    }, 220);
-  };
-
-  if (prevQuoteBtn && nextQuoteBtn) {
-    prevQuoteBtn.addEventListener('click', () => {
-      activeTestimonial = (activeTestimonial - 1 + testimonials.length) % testimonials.length;
-      renderTestimonial(activeTestimonial);
-    });
-    nextQuoteBtn.addEventListener('click', () => {
-      activeTestimonial = (activeTestimonial + 1) % testimonials.length;
-      renderTestimonial(activeTestimonial);
-    });
-  }
-
-  /* --------------------------------------------------------------------------
-     9. CREDENTIALS VAULT MODAL (CERTIFICATES, MARKSHEETS & RESUME)
+     8. CREDENTIALS VAULT MODAL (CERTIFICATES, MARKSHEETS & RESUME)
      -------------------------------------------------------------------------- */
   const vaultModal = document.getElementById('credentials-vault-modal');
   const vaultCloseBtn = document.getElementById('vault-close-btn');
