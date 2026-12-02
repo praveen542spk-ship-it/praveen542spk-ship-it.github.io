@@ -22,7 +22,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Anton&family=Bebas+Neue&family=JetBrains+Mono:wght@400;500;600&family=Oswald:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
 
-  <link rel="stylesheet" href="css/style.css?v=40.0" />
+  <link rel="stylesheet" href="css/style.css?v=43.0" />
 </head>
 <body>
 
@@ -404,32 +404,42 @@
           </div>
         </div>
 
-        <div class="experience-timeline-strip">
-          <div class="exp-mini-card gsap-reveal">
-            <div>
-              <span class="exp-mini-year">2026 · INTERNSHIP</span>
-              <h3 class="exp-mini-title">CodeAlpha Full-Stack</h3>
-              <p class="exp-mini-sub">Engineered Social Media Platform &amp; Community Hub using Node.js, Express, and Vercel deployments.</p>
+        <div class="cert-spotlight-wrap gsap-reveal">
+          <div class="cert-spotlight-card" id="cert-spotlight-card" role="button" tabindex="0" aria-label="Tap to view next certificate">
+            <div class="cert-spotlight-content" id="cert-spotlight-content">
+              <div class="cert-spotlight-meta-row">
+                <span class="cert-spotlight-tag" id="cert-spotlight-tag">2026 · INTERNSHIP</span>
+                <span class="cert-tap-hint">Tap Card For Next →</span>
+              </div>
+              <h3 class="cert-spotlight-title" id="cert-spotlight-title">CodeAlpha — Full-Stack Development</h3>
+              <div class="cert-spotlight-issuer" id="cert-spotlight-issuer">CodeAlpha · Online Internship Completion</div>
+              <p class="cert-spotlight-desc" id="cert-spotlight-desc">
+                Engineered and deployed full-stack JavaScript &amp; Node.js applications — Social Media Platform &amp; Community Hub — earning an official internship completion certificate.
+              </p>
+              <div class="cert-spotlight-actions">
+                <a href="assets/certificates/codealpha-certificate.pdf" target="_blank" rel="noopener noreferrer" class="cert-pdf-btn" id="cert-spotlight-pdf">
+                  View Certificate PDF ↗
+                </a>
+                <a href="#" target="_blank" rel="noopener noreferrer" class="editorial-outline-btn" id="cert-spotlight-badge" style="display:none;">
+                  Credly Badge ↗
+                </a>
+              </div>
             </div>
-            <a href="assets/certificates/codealpha-certificate.pdf" target="_blank" class="project-action-link" style="color:var(--accent-red);">View Certificate ↗</a>
+            <div class="cert-spotlight-watermark" id="cert-spotlight-watermark">01</div>
           </div>
 
-          <div class="exp-mini-card gsap-reveal">
-            <div>
-              <span class="exp-mini-year">2025 — 2026 · INTERNSHIPS</span>
-              <h3 class="exp-mini-title">CodSoft &amp; Thiranex</h3>
-              <p class="exp-mini-sub">Delivered responsive JavaScript interfaces, accessible layout architecture, and interactive web applications.</p>
+          <div class="cert-spotlight-controls">
+            <div class="cert-nav-group">
+              <button type="button" class="cert-nav-btn" id="cert-prev-btn" aria-label="Previous Certificate">← Prev</button>
+              <span class="cert-counter-readout" id="cert-counter-readout">01 / 13</span>
+              <button type="button" class="cert-nav-btn" id="cert-next-btn" aria-label="Next Certificate">Next →</button>
             </div>
-            <a href="assets/certificates/codsoft-certificate.pdf" target="_blank" class="project-action-link" style="color:var(--accent-red);">View Certificate ↗</a>
-          </div>
 
-          <div class="exp-mini-card gsap-reveal">
-            <div>
-              <span class="exp-mini-year">2025 — 2026 · CERTIFICATIONS</span>
-              <h3 class="exp-mini-title">CodeTantra · MongoDB · Infosys</h3>
-              <p class="exp-mini-sub">Verified credentials in C++, DSA, Java, SDP, MongoDB NoSQL/AI Strategy, HP LIFE AI &amp; NPTEL (8.47 CGPA).</p>
-            </div>
-            <button data-open-vault class="project-action-link" style="color:var(--accent-red); text-align:left;">Open Credentials Vault (14 Docs) ↗</button>
+            <div class="cert-progress-pips" id="cert-progress-pips" aria-label="Certificate selector"></div>
+
+            <button type="button" data-open-vault class="editorial-outline-btn">
+              All Credentials Vault ↗
+            </button>
           </div>
         </div>
       </div>
@@ -813,6 +823,6 @@
   <script src="js/vendor/lenis.min.js"></script>
   <script src="js/vendor/gsap.min.js"></script>
   <script src="js/vendor/ScrollTrigger.min.js"></script>
-  <script src="js/main.js?v=41.0"></script>
+  <script src="js/main.js?v=43.0"></script>
 </body>
 </html>

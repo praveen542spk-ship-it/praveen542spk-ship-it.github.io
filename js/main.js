@@ -508,4 +508,207 @@ document.addEventListener('DOMContentLoaded', () => {
       }
     });
   }
+
+  /* --------------------------------------------------------------------------
+     10. ONE-BY-ONE INTERACTIVE CERTIFICATE SPOTLIGHT DECK
+     -------------------------------------------------------------------------- */
+  const certCard = document.getElementById('cert-spotlight-card');
+  const certContent = document.getElementById('cert-spotlight-content');
+  const certTag = document.getElementById('cert-spotlight-tag');
+  const certTitle = document.getElementById('cert-spotlight-title');
+  const certIssuer = document.getElementById('cert-spotlight-issuer');
+  const certDesc = document.getElementById('cert-spotlight-desc');
+  const certPdfBtn = document.getElementById('cert-spotlight-pdf');
+  const certBadgeBtn = document.getElementById('cert-spotlight-badge');
+  const certWatermark = document.getElementById('cert-spotlight-watermark');
+  const certPrevBtn = document.getElementById('cert-prev-btn');
+  const certNextBtn = document.getElementById('cert-next-btn');
+  const certCounter = document.getElementById('cert-counter-readout');
+  const certPipsWrap = document.getElementById('cert-progress-pips');
+
+  const certificatesList = [
+    {
+      tag: '2026 · INTERNSHIP',
+      title: 'CodeAlpha — Full-Stack Development',
+      issuer: 'CodeAlpha · Online Internship Completion',
+      desc: 'Engineered and deployed full-stack JavaScript & Node.js applications — Social Media Platform & Community Hub — earning an official internship completion certificate.',
+      pdf: 'assets/certificates/codealpha-certificate.pdf'
+    },
+    {
+      tag: '2025 · INTERNSHIP',
+      title: 'CodSoft — Web Development',
+      issuer: 'CodSoft · Online Internship Completion',
+      desc: 'Developed responsive web interfaces and user-focused frontend components using HTML5, CSS3, and modern JavaScript.',
+      pdf: 'assets/certificates/codsoft-certificate.pdf'
+    },
+    {
+      tag: 'JUN 2026 · INTERNSHIP',
+      title: 'Thiranex — Web Developer Intern',
+      issuer: 'Thiranex · Online Internship Completion',
+      desc: 'Delivered frontend engineering tasks and accessible web components in a remote team workflow.',
+      pdf: 'assets/certificates/thiranex-certificate.pdf'
+    },
+    {
+      tag: '2026 · CERTIFICATION',
+      title: 'CodeTantra — C++ Programming',
+      issuer: 'CodeTantra Learning Platform · Verified Assessment',
+      desc: 'Certified in C++ fundamentals, Object-Oriented Programming (OOP), pointers, memory management, and Standard Template Library (STL).',
+      pdf: 'assets/certificates/codetantra-cpp.pdf'
+    },
+    {
+      tag: '2026 · CERTIFICATION',
+      title: 'CodeTantra — Data Structures & Algorithms',
+      issuer: 'CodeTantra Learning Platform · Verified Assessment',
+      desc: 'Certified in Data Structures & Algorithms covering arrays, linked lists, stacks, queues, trees, graphs, sorting, and algorithmic complexity.',
+      pdf: 'assets/certificates/codetantra-dsa.pdf'
+    },
+    {
+      tag: '2026 · CERTIFICATION',
+      title: 'CodeTantra — Java Programming',
+      issuer: 'CodeTantra Learning Platform · Verified Assessment',
+      desc: 'Certified in Core Java syntax, Object-Oriented Programming, exception handling, collection frameworks, and multithreading.',
+      pdf: 'assets/certificates/codetantra-java.pdf'
+    },
+    {
+      tag: '2026 · CERTIFICATION',
+      title: 'CodeTantra — Skill Development Program (SDP)',
+      issuer: 'CodeTantra Learning Platform · Verified Assessment',
+      desc: 'Completed comprehensive Skill Development Program (SDP) focused on practical software engineering and core programming mastery.',
+      pdf: 'assets/certificates/codetantra-sdp.pdf'
+    },
+    {
+      tag: 'JUL 2026 · CREDLY',
+      title: 'MongoDB — Basics for Students',
+      issuer: 'MongoDB Inc. · Credly Verified Credential',
+      desc: 'Certified in MongoDB NoSQL document database architecture, CRUD operations, indexing strategies, and schema modeling.',
+      pdf: 'assets/certificates/mongodb-basics.pdf',
+      badge: 'https://www.credly.com/badges/b2bb85c0-ebb3-4523-b217-8527dd15af56'
+    },
+    {
+      tag: 'JUL 2026 · CREDLY',
+      title: 'MongoDB — AI & Resilient Strategy',
+      issuer: 'MongoDB Inc. · Credly Verified Credential',
+      desc: 'Certified in leveraging MongoDB for resilient AI data strategies, vector search indexing, and scalable AI application architectures.',
+      pdf: 'assets/certificates/mongodb-ai-strategy.pdf',
+      badge: 'https://www.credly.com/go/PxnAZG7R'
+    },
+    {
+      tag: 'NOV 2025 · CERTIFICATION',
+      title: 'Infosys Springboard — CSS3',
+      issuer: 'Infosys Ltd. · Verified Assessment',
+      desc: 'Mastered CSS3 layout models, Flexbox, CSS Grid architecture, keyframe animations, and multi-viewport responsiveness.',
+      pdf: 'assets/certificates/infosys-css3.pdf'
+    },
+    {
+      tag: 'FEB 2026 · CERTIFICATION',
+      title: 'Infosys Springboard — Java Programming',
+      issuer: 'Infosys Ltd. · Verified Assessment',
+      desc: 'Certified in Java OOP architecture, collections framework, exception handling, and algorithmic problem solving.',
+      pdf: 'assets/certificates/infosys-java.pdf'
+    },
+    {
+      tag: 'AUG 2026 · CERTIFICATION',
+      title: 'HP LIFE — AI for Beginners',
+      issuer: 'HP Foundation · Serial: fa62729a-7e94-4dd9-94ca-d200efa4099f',
+      desc: 'Studied artificial intelligence fundamentals, modern enterprise data workflows, and responsible AI implementation.',
+      pdf: 'assets/certificates/hp-life-ai-beginners.pdf'
+    },
+    {
+      tag: '2025 · IIT / NPTEL',
+      title: 'NPTEL — Soft Skills Development',
+      issuer: 'National Programme on Technology Enhanced Learning',
+      desc: 'Completed structured coursework in workplace communication, technical leadership, and executive presentation delivery.',
+      pdf: 'assets/certificates/nptel-certificate.pdf'
+    }
+  ];
+
+  if (certCard && certContent) {
+    let activeCertIdx = 0;
+    let isSwitching = false;
+
+    const buildPips = () => {
+      if (!certPipsWrap) return;
+      certPipsWrap.innerHTML = '';
+      certificatesList.forEach((_, idx) => {
+        const pip = document.createElement('button');
+        pip.type = 'button';
+        pip.className = `cert-pip ${idx === activeCertIdx ? 'is-active' : ''}`;
+        pip.setAttribute('aria-label', `Certificate ${idx + 1}`);
+        pip.addEventListener('click', () => showCert(idx));
+        certPipsWrap.appendChild(pip);
+      });
+    };
+
+    const showCert = (nextIdx) => {
+      const normalized = (nextIdx + certificatesList.length) % certificatesList.length;
+      if (isSwitching || normalized === activeCertIdx) return;
+      isSwitching = true;
+      activeCertIdx = normalized;
+
+      certContent.classList.add('is-switching');
+      setTimeout(() => {
+        const item = certificatesList[activeCertIdx];
+        const numLabel = activeCertIdx + 1 < 10 ? `0${activeCertIdx + 1}` : `${activeCertIdx + 1}`;
+
+        if (certTag) certTag.textContent = item.tag;
+        if (certTitle) certTitle.textContent = item.title;
+        if (certIssuer) certIssuer.textContent = item.issuer;
+        if (certDesc) certDesc.textContent = item.desc;
+        if (certPdfBtn) certPdfBtn.href = item.pdf;
+        if (certWatermark) certWatermark.textContent = numLabel;
+        if (certCounter) certCounter.textContent = `${numLabel} / ${certificatesList.length}`;
+
+        if (certBadgeBtn) {
+          if (item.badge) {
+            certBadgeBtn.href = item.badge;
+            certBadgeBtn.style.display = 'inline-flex';
+          } else {
+            certBadgeBtn.style.display = 'none';
+          }
+        }
+
+        if (certPipsWrap) {
+          certPipsWrap.querySelectorAll('.cert-pip').forEach((pip, idx) => {
+            pip.classList.toggle('is-active', idx === activeCertIdx);
+          });
+        }
+
+        certContent.classList.remove('is-switching');
+        isSwitching = false;
+      }, 190);
+    };
+
+    buildPips();
+
+    // Tap/click anywhere on the spotlight card (excluding action links) to show next certificate
+    certCard.addEventListener('click', (e) => {
+      if (e.target.closest('a') || e.target.closest('button')) return;
+      showCert(activeCertIdx + 1);
+    });
+
+    certCard.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ' || e.key === 'ArrowRight') {
+        e.preventDefault();
+        showCert(activeCertIdx + 1);
+      } else if (e.key === 'ArrowLeft') {
+        e.preventDefault();
+        showCert(activeCertIdx - 1);
+      }
+    });
+
+    if (certPrevBtn) certPrevBtn.addEventListener('click', () => showCert(activeCertIdx - 1));
+    if (certNextBtn) certNextBtn.addEventListener('click', () => showCert(activeCertIdx + 1));
+
+    // Touch swipe support for mobile users
+    let touchStartX = 0;
+    certCard.addEventListener('touchstart', (e) => {
+      touchStartX = e.changedTouches[0].screenX;
+    }, { passive: true });
+    certCard.addEventListener('touchend', (e) => {
+      const diff = e.changedTouches[0].screenX - touchStartX;
+      if (Math.abs(diff) > 45) {
+        showCert(diff < 0 ? activeCertIdx + 1 : activeCertIdx - 1);
+      }
+    }, { passive: true });
+  }
 });
