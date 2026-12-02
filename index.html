@@ -3,1603 +3,895 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-
-  <!-- Primary Meta Tags -->
-  <title>PRAVEEN KUMAR S — Full-Stack Developer & Computer Science Student</title>
-  <meta name="title" content="PRAVEEN KUMAR S — Full-Stack Developer & Computer Science Student" />
-  <meta name="description" content="Portfolio of PRAVEEN KUMAR S — B.E. CSE Student & Full-Stack Developer specializing in MERN Stack, Python automation, and high-performance, accessible web applications." />
-  <meta name="keywords" content="Praveen Kumar S, Full Stack Developer, Computer Science, MERN Stack, React, Node.js, Python, Web Developer Portfolio, RMD Engineering College" />
+  <title>PRAVEEN KUMAR S — Creative Developer &amp; Digital Architect</title>
+  <meta name="description" content="Awwwards-inspired editorial portfolio of Praveen Kumar S — Creative Full-Stack Developer, UI/UX Designer &amp; B.E. CSE Student building bold digital experiences." />
+  <meta name="keywords" content="Praveen Kumar S, Creative Developer, Full-Stack Developer, UI UX Designer, MERN Stack, Portfolio" />
   <meta name="author" content="Praveen Kumar S" />
-  <meta name="robots" content="index, follow" />
 
-  <!-- Open Graph / Facebook -->
+  <!-- Open Graph -->
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://praveen542spk-ship-it.github.io/" />
-  <meta property="og:title" content="PRAVEEN KUMAR S — Full-Stack Developer" />
-  <meta property="og:description" content="Crafting modern, accessible, and performant web experiences. View my projects, skills, and developer journey." />
-  <meta property="og:image" content="assets/profile.jpg" />
-
-  <!-- Twitter Card -->
-  <meta property="twitter:card" content="summary_large_image" />
-  <meta property="twitter:url" content="https://praveen542spk-ship-it.github.io/" />
-  <meta property="twitter:title" content="PRAVEEN KUMAR S — Full-Stack Developer" />
-  <meta property="twitter:description" content="Crafting modern, accessible, and performant web experiences. View my projects, skills, and developer journey." />
-  <meta property="twitter:image" content="assets/profile.jpg" />
-
-  <!-- Canonical Link & Favicon -->
+  <meta property="og:title" content="PRAVEEN KUMAR S — Creative Developer &amp; Digital Architect" />
+  <meta property="og:description" content="Design that moves brands forward. Full-Stack Engineering meets Swiss-Brutalist Editorial Design." />
+  <meta property="og:image" content="https://praveen542spk-ship-it.github.io/assets/editorial/hero-portrait.jpg" />
   <link rel="canonical" href="https://praveen542spk-ship-it.github.io/" />
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>👨‍💻</text></svg>" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' fill='%23090909'/><rect x='64' y='64' width='22' height='22' fill='%23FF3028'/><text x='14' y='74' font-family='Arial Black' font-size='64' fill='%23FFFFFF'>P</text></svg>" />
 
-  <!-- Google Fonts -->
+  <!-- Fonts: Anton, Bebas Neue, Oswald (Bold Condensed Display) + Plus Jakarta Sans + JetBrains Mono -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Bebas+Neue&family=JetBrains+Mono:wght@400;500;600&family=Oswald:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
 
-  <!-- Main Stylesheet -->
-  <link rel="stylesheet" href="css/style.css?v=31.0" />
-
-  <!-- Pre-render theme check -->
-  <script>
-    if (localStorage.getItem('portfolio-theme') === 'light' || (!localStorage.getItem('portfolio-theme') && window.matchMedia('(prefers-color-scheme: light)').matches)) {
-      document.documentElement.classList.add('light-theme');
-    }
-  </script>
-
-  <!-- Schema.org JSON-LD Structured Data -->
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "Person",
-    "name": "PRAVEEN KUMAR S",
-    "jobTitle": "Full-Stack Developer",
-    "almaMater": "R.M.D. Engineering College",
-    "url": "https://praveen542spk-ship-it.github.io/",
-    "sameAs": [
-      "https://github.com/praveen542spk-ship-it",
-      "https://www.linkedin.com/in/praveen-kumar-s-0bab05411"
-    ]
-  }
-  </script>
+  <link rel="stylesheet" href="css/style.css?v=40.0" />
 </head>
-
 <body>
-  <!-- Scroll Progress Indicator -->
-  <div id="scroll-progress"></div>
 
-  <!-- Ambient Animated Background Grid & 3D Interactive Profile Backdrop -->
-  <div class="bg-ambient" aria-hidden="true">
-    <div class="bg-grid-pattern"></div>
-    <div class="bg-profile-3d">
-      <div class="bg-profile-3d-inner">
-        <img src="assets/profile.jpg" alt="" class="bg-profile-img" />
-        <div class="bg-profile-overlay"></div>
-      </div>
+  <!-- Hidden SVG Distortion Filter for Hero Portrait -->
+  <svg width="0" height="0" style="position:absolute; pointer-events:none;" aria-hidden="true">
+    <defs>
+      <filter id="crimson-ripple">
+        <feTurbulence id="crimson-turbulence" type="fractalNoise" baseFrequency="0.008 0.015" numOctaves="2" result="noise" />
+        <feDisplacementMap in="SourceGraphic" in2="noise" scale="9" xChannelSelector="R" yChannelSelector="G" />
+      </filter>
+    </defs>
+  </svg>
+
+  <!-- Subtle 35mm Film Grain & Scroll Progress -->
+  <div class="film-grain" aria-hidden="true"></div>
+  <div class="scroll-progress-line" id="scroll-progress-line" aria-hidden="true"></div>
+
+  <!-- Editorial Cursor -->
+  <div class="custom-cursor-dot" id="cursor-dot" aria-hidden="true"></div>
+  <div class="custom-cursor-ring" id="cursor-ring" aria-hidden="true"></div>
+
+  <!-- Cinematic Preloader Curtain -->
+  <div class="preloader" id="preloader" aria-hidden="true">
+    <div class="preloader-wordmark">
+      PRAVEEN<span class="preloader-square"></span>
     </div>
-    <div class="orb orb-1"></div>
-    <div class="orb orb-2"></div>
-    <div class="orb orb-3"></div>
+    <div class="preloader-bar-wrap">
+      <div class="preloader-bar" id="preloader-bar"></div>
+    </div>
   </div>
 
-  <!-- Skip Navigation for Accessibility (WCAG 2.4.1) -->
-  <a href="#main-content" class="skip-link">Skip to main content</a>
-
-  <!-- ==========================================================================
-     HEADER / NAVIGATION BAR
-     ========================================================================== -->
-  <header class="site-header">
-    <div class="container nav-container">
-      <a href="#home" class="nav-logo" aria-label="Praveen Kumar S - Home">
-        Praveen<span>.dev</span>
+  <!-- ========================================================================
+       HEADER NAVIGATION
+       ======================================================================== -->
+  <header class="site-header" id="site-header">
+    <div class="editorial-container nav-inner">
+      <a href="#hero" class="brand-logo" aria-label="Praveen Home">
+        PRAVEEN<span class="brand-logo-sq"></span>
       </a>
 
-      <nav aria-label="Main Navigation">
-        <ul class="nav-menu" id="nav-menu">
-          <li><a href="#home" class="nav-link active">Home</a></li>
-          <li><a href="#about" class="nav-link">About</a></li>
-          <li><a href="#skills" class="nav-link">Skills</a></li>
-          <li><a href="#projects" class="nav-link">Projects</a></li>
-          <li><a href="#achievements" class="nav-link">Achievements</a></li>
-          <li><a href="#education" class="nav-link">Education</a></li>
-          <li><a href="#journey" class="nav-link">Journey</a></li>
-          <li><a href="#contact" class="nav-link">Contact</a></li>
-        </ul>
+      <nav class="nav-links" aria-label="Primary Navigation">
+        <a href="#hero" class="nav-link active">Home</a>
+        <a href="#about" class="nav-link">About</a>
+        <a href="#work" class="nav-link">Work</a>
+        <a href="#services" class="nav-link">Services</a>
+        <a href="#contact" class="nav-link">Contact</a>
       </nav>
 
-      <div class="nav-controls">
-        <button id="cli-trigger-btn" class="theme-toggle" aria-label="Terminal CLI Mode (Ctrl+Shift+T)" title="Terminal CLI Mode (Ctrl+Shift+T)" style="font-size:0.85rem; font-family:var(--font-mono); width:auto; padding:0.4rem 0.75rem; border-radius:var(--radius-full); color:var(--accent-emerald); border-color:rgba(16, 185, 129, 0.4);">&gt;_ CLI</button>
-        <button id="cmd-trigger-btn" class="theme-toggle" aria-label="Command Palette (Ctrl+K)" title="Quick Search &amp; Commands (Ctrl+K)" style="font-size:0.85rem; font-family:var(--font-mono); width:auto; padding:0.4rem 0.75rem; border-radius:var(--radius-full);">⌘K</button>
-        <button id="theme-toggle-btn" class="theme-toggle" aria-label="Switch theme">☀️</button>
-        <a href="resume.html?v=2.0" target="_blank" class="btn btn-outline btn-sm" style="padding:0.5rem 1.1rem; font-size:0.88rem;">CV / Resume ↗</a>
-        <button id="mobile-menu-btn" class="mobile-menu-btn" aria-label="Toggle navigation menu" aria-expanded="false">☰</button>
-      </div>
+      <a href="#contact" class="nav-cta-btn">Let's Talk</a>
+
+      <button class="mobile-menu-toggle" id="mobile-menu-toggle" aria-label="Toggle Menu" aria-expanded="false">
+        <span></span>
+        <span></span>
+      </button>
     </div>
   </header>
 
-  <!-- ==========================================================================
-     MAIN CONTENT WRAPPER
-     ========================================================================== -->
-  <main id="main-content">
+  <!-- Full-Screen Mobile Drawer -->
+  <div class="mobile-drawer" id="mobile-drawer" aria-hidden="true">
+    <nav class="mobile-drawer-links" aria-label="Mobile Navigation">
+      <a href="#hero">Home</a>
+      <a href="#about">About</a>
+      <a href="#work">Work</a>
+      <a href="#services">Services</a>
+      <a href="#contact">Contact</a>
+      <a href="resume.html" target="_blank" style="color:var(--accent-red); font-size:clamp(1.6rem, 6vw, 2.6rem); margin-top:1rem;">Resume ↗</a>
+    </nav>
+  </div>
 
-    <!-- HERO SECTION -->
-    <section id="home" class="hero-section" aria-label="Hero Introduction" style="position:relative; overflow:hidden;">
-      <canvas id="hero-particle-canvas"></canvas>
-      <div class="container hero-grid" style="position:relative; z-index:2;">
-        
-        <!-- Hero Text -->
-        <div class="hero-text">
-          <div class="status-badge reveal">
-            <span class="status-dot"></span>
-            Available for Internships &amp; Opportunities
+  <main>
+
+    <!-- ======================================================================
+         SECTION 1 — HERO INTRODUCTION (0–3s)
+         ====================================================================== -->
+    <section id="hero" class="hero-section" aria-label="Hero Introduction">
+      <div class="hero-ambient-glow" aria-hidden="true"></div>
+
+      <div class="editorial-container hero-grid">
+        <!-- Left Side: Oversized Uppercase Display Typography -->
+        <div class="hero-left">
+          <div class="hero-meta-top hero-stagger">
+            <span class="hero-meta-dot"></span>
+            <span>CREATIVE PORTFOLIO — EDITION 2026</span>
           </div>
 
-          <h1 class="hero-name glitch-hover reveal delay-1">
-            PRAVEEN <span class="gradient-text">KUMAR S</span>
-          </h1>
+          <div class="hero-title-block">
+            <h1 class="hero-display-name">
+              <span class="clip-mask"><span class="clip-line">PRAVEEN</span></span>
+              <span class="clip-mask"><span class="clip-line">KUMAR S<span class="red-square"></span></span></span>
+            </h1>
 
-          <div class="hero-headline reveal delay-2">
-            <span>⚡</span> <span id="typewriter-text">Computer Science Student &amp; Full-Stack Developer</span><span class="typewriter-cursor"></span>
+            <div class="hero-sub-role hero-stagger">
+              <p class="hero-role-text">
+                <strong>Creative Full-Stack Developer &amp; Digital Architect.</strong> Crafting high-contrast web experiences, intelligent automation, and Swiss-inspired interfaces from India.
+              </p>
+            </div>
           </div>
 
-          <p class="hero-bio reveal delay-3">
-            Passionate Software Engineering student building high-performance web applications, 
-            MERN stack systems, and intelligent automation tools with an obsessive focus on clean code and accessibility.
+          <!-- Bottom Graphic & Minimal Social Links -->
+          <div class="hero-bottom-bar hero-stagger">
+            <a href="#work" class="hero-red-circle-badge" title="Explore Selected Work">
+              <span class="hero-red-circle-ring"></span>
+              <span class="hero-red-circle-core">01↓</span>
+            </a>
+
+            <div class="hero-social-links">
+              <a href="https://github.com/praveen542spk-ship-it" target="_blank" rel="noopener noreferrer" class="hero-social-link">GitHub ↗</a>
+              <a href="https://www.linkedin.com/in/praveen-kumar-s-0bab05411" target="_blank" rel="noopener noreferrer" class="hero-social-link">LinkedIn ↗</a>
+              <a href="resume.html" target="_blank" class="hero-social-link">Resume ↗</a>
+              <a href="#" data-open-vault class="hero-social-link" style="color:var(--accent-red);">Credentials ↗</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Side: Dramatic Red-Lit Studio Portrait -->
+        <div class="hero-right">
+          <div class="hero-portrait-frame">
+            <img src="assets/editorial/hero-portrait.jpg" alt="Praveen Kumar S — Editorial Crimson Portrait" class="hero-portrait-img" />
+            <div class="hero-portrait-red-overlay" aria-hidden="true"></div>
+            <div class="hero-portrait-vignette" aria-hidden="true"></div>
+            <div class="hero-portrait-caption">
+              <span>B.E. CSE · R.M.D. ENGG</span>
+              <span>CHENNAI / IN</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         SECTION 2 — ABOUT / INTRODUCTION (3–6s)
+         ====================================================================== -->
+    <section id="about" class="about-section" aria-label="About Introduction">
+      <div class="editorial-container">
+        <div class="about-header-grid">
+          <span class="section-label gsap-reveal">01 / INTRODUCTION</span>
+          <h2 class="about-heading reveal-heading">
+            <span class="clip-mask"><span class="clip-line">DESIGN THAT MOVES</span></span>
+            <span class="clip-mask"><span class="clip-line"><span class="accent-span">BRANDS</span> FORWARD.</span></span>
+          </h2>
+        </div>
+      </div>
+
+      <!-- Horizontal Row of Creative Project Thumbnails -->
+      <div class="thumb-marquee-wrapper" aria-label="Creative Project Previews">
+        <div class="thumb-marquee-track" id="thumb-marquee-track">
+          <a href="#work" class="thumb-card">
+            <img src="assets/editorial/proj-social.jpg" alt="Social Media Platform Preview" loading="lazy" />
+            <span class="thumb-card-tag">01 · SOCIAL NETWORK</span>
+          </a>
+          <a href="#work" class="thumb-card">
+            <img src="assets/editorial/proj-jobtracker.jpg" alt="Job Application Tracker Preview" loading="lazy" />
+            <span class="thumb-card-tag">02 · KANBAN SYSTEM</span>
+          </a>
+          <a href="#work" class="thumb-card">
+            <img src="assets/editorial/proj-jarvis.jpg" alt="Jarvis AI Voice Assistant Preview" loading="lazy" />
+            <span class="thumb-card-tag">03 · VOICE AI CORE</span>
+          </a>
+          <a href="#work" class="thumb-card">
+            <img src="assets/editorial/proj-ecommerce.jpg" alt="MERN E-Commerce Platform Preview" loading="lazy" />
+            <span class="thumb-card-tag">04 · E-COMMERCE</span>
+          </a>
+          <a href="#work" class="thumb-card">
+            <img src="assets/editorial/proj-social.jpg" alt="Community Hub Architecture" loading="lazy" />
+            <span class="thumb-card-tag">05 · COMMUNITY HUB</span>
+          </a>
+          <a href="#work" class="thumb-card">
+            <img src="assets/editorial/proj-jobtracker.jpg" alt="Productivity Interfaces" loading="lazy" />
+            <span class="thumb-card-tag">06 · PRODUCT UI</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="editorial-container">
+        <div class="about-editorial-body">
+          <div class="about-index-note gsap-reveal">
+            PRAVEEN KUMAR S<br />
+            CGPA 8.47 / 10<br />
+            7+ SHIPPED BUILDS
+          </div>
+
+          <p class="about-lead-copy gsap-reveal">
+            I engineer digital systems where brutalist Swiss clarity meets responsive full-stack architecture — turning complex workflows into effortless, memorable interactions.
           </p>
 
-          <div class="hero-actions reveal delay-4" style="flex-wrap:wrap;">
-            <a href="#projects" class="btn btn-primary">
-              View My Work <span>→</span>
-            </a>
-            <button id="recruiter-trigger-btn" class="btn btn-outline" style="border-color:var(--accent-primary); color:#ffffff; background:rgba(99, 102, 241, 0.15);">
-              📋 Recruiter Summary
-            </button>
-            <a href="resume.html?v=2.0" target="_blank" class="btn btn-outline">
-              Download Resume <span>📄</span>
-            </a>
-            <div class="social-pills">
-              <a href="https://github.com/praveen542spk-ship-it" target="_blank" rel="noopener noreferrer" class="social-pill" aria-label="GitHub Profile" title="GitHub Profile">
-                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
-                  <path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"></path>
-                </svg>
-              </a>
-              <a href="https://www.linkedin.com/in/praveen-kumar-s-0bab05411" target="_blank" rel="noopener noreferrer" class="social-pill" aria-label="LinkedIn Profile" title="LinkedIn Profile">
-                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
-                  <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.46 10.9v8.37H9.25V10.9H6.46M7.86 6.74a1.63 1.63 0 1 0 0 3.26 1.63 1.63 0 0 0 0-3.26z"></path>
-                </svg>
-              </a>
-            </div>
-          </div>
-
-          <!-- Quick Stats Counter -->
-          <div class="stats-grid reveal delay-4">
-            <div class="glass-card stat-card tilt-card">
-              <div class="stat-number gradient-text" data-target="7" data-suffix="+">0</div>
-              <div class="stat-label">Projects Built</div>
-            </div>
-            <div class="glass-card stat-card tilt-card">
-              <div class="stat-number gradient-text" data-target="3" data-suffix="+">0</div>
-              <div class="stat-label">Online Internships</div>
-            </div>
-            <div class="glass-card stat-card tilt-card">
-              <div class="stat-number gradient-text" data-target="10" data-suffix="">0</div>
-              <div class="stat-label">Certifications</div>
-            </div>
-            <div class="glass-card stat-card tilt-card">
-              <div class="stat-number gradient-text" data-target="8.47" data-decimal="true" data-suffix="">0.00</div>
-              <div class="stat-label">Academic CGPA</div>
-            </div>
-          </div>
-        </div>
-
-        <!-- Hero Avatar / Card Visual -->
-        <div class="hero-visual reveal delay-2">
-          <div class="hero-avatar-wrapper">
-            <div class="glass-card hero-avatar-card tilt-card">
-              <div class="avatar-wrapper lightbox-trigger">
-                <img src="assets/profile.jpg" alt="PRAVEEN KUMAR S — Full-Stack Developer" class="avatar-img" />
-              </div>
-            </div>
-          </div>
-        </div>
-
-      </div>
-    </section>
-
-    <!-- ABOUT SECTION -->
-    <section id="about" class="section" aria-label="About Me">
-      <div class="container">
-        
-        <!-- Section Header -->
-        <div class="section-header reveal">
-          <span class="section-tag">ABOUT ME</span>
-          <h2 class="section-title">Building Digital Experiences with Code &amp; Creativity</h2>
-          <p class="section-subtitle">Bridging theoretical computer science with hands-on full-stack development.</p>
-        </div>
-
-        <div class="about-grid">
-          
-          <!-- Left Column: 3 Story Blocks & Highlight Cards Grid -->
-          <div class="about-left-col">
-            
-            <!-- Expanded Project-Driven Who I Am Block -->
-            <div class="about-blocks-wrapper">
-              <div class="glass-card about-block-card reveal" style="padding:1.5rem 1.6rem; border-left:4px solid var(--accent-primary);">
-                <div class="about-block-header" style="margin-bottom:0.75rem;">
-                  <div class="about-block-icon" style="font-size:1.3rem;">👋</div>
-                  <h3 class="about-block-title" style="font-size:1.2rem;">Who I Am</h3>
-                </div>
-                <p class="about-block-desc" style="margin-bottom:0.85rem;">
-                  I'm <strong>PRAVEEN KUMAR S</strong>, a 2nd Year Computer Science &amp; Engineering student at <strong>R.M.D. Engineering College</strong> in Tamil Nadu. As a passionate Full-Stack Developer, I transform ideas into high-performance, real-world web applications and intelligent automation systems.
-                </p>
-                <p class="about-block-desc" style="margin-bottom:0.85rem;">
-                  My engineering portfolio spans <strong>7+ real-world projects</strong> — including a full-featured <strong>Social Media Platform</strong> (deployed on Vercel), a <strong>Kanban Job Application Tracker</strong> (MERN stack), a voice-automated <strong>Jarvis AI Assistant</strong> (Python NLP), full-fledged <strong>MERN E-Commerce systems</strong>, and real-time API weather dashboards.
-                </p>
-                <p class="about-block-desc">
-                  With hands-on experience from <strong>3 online internships</strong> (CodeAlpha, CodSoft, Thiranex) and <strong>10 industry certifications</strong> (HP LIFE AI, MongoDB, CodeTantra, Infosys, NPTEL), I focus on clean component architecture, fast rendering, WCAG web accessibility, and crafting seamless digital experiences.
-                </p>
-              </div>
-            </div>
-
-            <!-- Developer Highlights Cards Grid (2x2) -->
-            <div class="about-highlights-grid reveal delay-3">
-              
-              <div class="glass-card highlight-card">
-                <div class="highlight-icon">🎓</div>
-                <div class="highlight-info">
-                  <div class="highlight-label">Education</div>
-                  <div class="highlight-title">B.E. Computer Science</div>
-                  <div class="highlight-sub">2nd Year · R.M.D. Engg College</div>
-                </div>
-              </div>
-
-              <div class="glass-card highlight-card">
-                <div class="highlight-icon">⚡</div>
-                <div class="highlight-info">
-                  <div class="highlight-label">Dev Focus</div>
-                  <div class="highlight-title">Full-Stack &amp; Python</div>
-                  <div class="highlight-sub">MERN Stack &amp; OS Automation</div>
-                </div>
-              </div>
-
-              <div class="glass-card highlight-card">
-                <div class="highlight-icon">🚀</div>
-                <div class="highlight-info">
-                  <div class="highlight-label">Built Work</div>
-                  <div class="highlight-title">7+ Web &amp; AI Projects</div>
-                  <div class="highlight-sub">3 Online Internships Completed</div>
-                </div>
-              </div>
-
-              <div class="glass-card highlight-card">
-                <div class="highlight-icon">🏆</div>
-                <div class="highlight-info">
-                  <div class="highlight-label">Certifications</div>
-                  <div class="highlight-title">6 Industry Badges</div>
-                  <div class="highlight-sub">HP LIFE, MongoDB, Infosys, NPTEL</div>
-                </div>
-              </div>
-
-            </div>
-
-          </div>
-
-          <!-- Right Column: Terminal Snippet & Mindset Values -->
-          <div class="about-right-col">
-            
-            <!-- Code Editor Snippet -->
-            <div class="reveal delay-2">
-              <div class="code-editor-card">
-                <div class="code-editor-header">
-                  <div class="editor-dots">
-                    <span class="dot dot-red"></span>
-                    <span class="dot dot-yellow"></span>
-                    <span class="dot dot-green"></span>
-                  </div>
-                  <span class="editor-title">developer.json</span>
-                  <div style="display:flex; gap:0.4rem;">
-                    <button id="run-code-btn" class="btn btn-primary btn-sm" style="padding:0.2rem 0.65rem; font-size:0.75rem;">Run Code ▶</button>
-                    <button id="copy-code-btn" data-copy='{"name": "PRAVEEN KUMAR S", "role": "Full-Stack Developer", "institution": "R.M.D. Engineering College", "cgpa": 8.47}' class="btn btn-outline btn-sm" style="padding:0.2rem 0.65rem; font-size:0.75rem;">Copy JSON</button>
-                  </div>
-                </div>
-                <pre class="code-editor-body"><code><span class="code-keyword">const</span> <span class="code-variable">developer</span> = {
-  <span class="code-property">name</span>: <span class="code-string">"PRAVEEN KUMAR S"</span>,
-  <span class="code-property">role</span>: <span class="code-string">"Full-Stack Developer"</span>,
-  <span class="code-property">institution</span>: <span class="code-string">"R.M.D. Engineering College"</span>,
-  <span class="code-property">cgpa</span>: <span class="code-number">8.47</span>,
-  <span class="code-property">stack</span>: [<span class="code-string">"React"</span>, <span class="code-string">"Node.js"</span>, <span class="code-string">"Express"</span>, <span class="code-string">"MongoDB"</span>],
-  <span class="code-property">status</span>: <span class="code-string">"🟢 Open for Internships"</span>
-};</code></pre>
-                <div id="terminal-console-output" class="terminal-console-output"></div>
-              </div>
-            </div>
-
-            <!-- Engineering Mindset Values -->
-            <div class="value-list reveal delay-3">
-              <div class="glass-card value-item">
-                <div class="value-icon">♿</div>
-                <div class="value-content">
-                  <h4>Web Accessibility (WCAG 2.1)</h4>
-                  <p>Accessibility is fundamental — every user deserves an inclusive experience.</p>
-                </div>
-              </div>
-              <div class="glass-card value-item">
-                <div class="value-icon">⚡</div>
-                <div class="value-content">
-                  <h4>Performance &amp; Clean Code</h4>
-                  <p>Clean architecture, efficient queries, and fast rendering speeds are non-negotiable.</p>
-                </div>
-              </div>
-              <div class="glass-card value-item">
-                <div class="value-icon">🛠️</div>
-                <div class="value-content">
-                  <h4>Continuous Growth</h4>
-                  <p>Constantly expanding capabilities across backend frameworks, APIs, and dev tools.</p>
-                </div>
-              </div>
-            </div>
-
-          </div>
-
-        </div>
-      </div>
-    </section>
-
-    <!-- SKILLS SECTION -->
-    <section id="skills" class="section" aria-label="Technical Skills">
-      <div class="container">
-        <div class="section-header reveal">
-          <span class="section-tag">TECHNICAL CAPABILITIES</span>
-          <h2 class="section-title">Skills &amp; Technology Stack</h2>
-          <p class="section-subtitle">Tools, languages, and frameworks I use to bring ideas to life.</p>
-        </div>
-
-        <div class="skills-categories-grid">
-
-          <!-- Frontend -->
-          <div class="glass-card skill-cat-card tilt-card reveal">
-            <div class="skill-cat-header">
-              <div class="skill-cat-icon">🎨</div>
-              <h3 class="skill-cat-title">Frontend Development</h3>
-            </div>
-            <div class="skill-pills">
-              <span class="skill-tag">React.js</span>
-              <span class="skill-tag">HTML5</span>
-              <span class="skill-tag">CSS3</span>
-              <span class="skill-tag">JavaScript (ES6+)</span>
-              <span class="skill-tag">Responsive Design</span>
-              <span class="skill-tag">Flexbox &amp; Grid</span>
-              <span class="skill-tag">Glassmorphism</span>
-            </div>
-            <div class="skill-bar-track" style="margin-top:1rem;">
-              <div class="skill-bar-fill" data-progress="92%"></div>
-            </div>
-          </div>
-
-          <!-- Backend -->
-          <div class="glass-card skill-cat-card tilt-card reveal delay-1">
-            <div class="skill-cat-header">
-              <div class="skill-cat-icon">⚙️</div>
-              <h3 class="skill-cat-title">Backend Development</h3>
-            </div>
-            <div class="skill-pills">
-              <span class="skill-tag">Node.js</span>
-              <span class="skill-tag">Express.js</span>
-              <span class="skill-tag">RESTful APIs</span>
-              <span class="skill-tag">JWT Authentication</span>
-              <span class="skill-tag">Vercel Deployment</span>
-              <span class="skill-tag">Middleware Architecture</span>
-            </div>
-            <div class="skill-bar-track" style="margin-top:1rem;">
-              <div class="skill-bar-fill" data-progress="88%"></div>
-            </div>
-          </div>
-
-          <!-- Languages -->
-          <div class="glass-card skill-cat-card tilt-card reveal delay-2">
-            <div class="skill-cat-header">
-              <div class="skill-cat-icon">💻</div>
-              <h3 class="skill-cat-title">Programming Languages</h3>
-            </div>
-            <div class="skill-pills">
-              <span class="skill-tag">Python</span>
-              <span class="skill-tag">C Language</span>
-              <span class="skill-tag">JavaScript</span>
-              <span class="skill-tag">Java (Fundamentals)</span>
-            </div>
-            <div class="skill-bar-track" style="margin-top:1rem;">
-              <div class="skill-bar-fill" data-progress="90%"></div>
-            </div>
-          </div>
-
-          <!-- Databases -->
-          <div class="glass-card skill-cat-card tilt-card reveal">
-            <div class="skill-cat-header">
-              <div class="skill-cat-icon">🗄️</div>
-              <h3 class="skill-cat-title">Databases &amp; Storage</h3>
-            </div>
-            <div class="skill-pills">
-              <span class="skill-tag">MongoDB</span>
-              <span class="skill-tag">Browser LocalStorage</span>
-              <span class="skill-tag">JSON Schema</span>
-            </div>
-            <div class="skill-bar-track" style="margin-top:1rem;">
-              <div class="skill-bar-fill" data-progress="85%"></div>
-            </div>
-          </div>
-
-          <!-- Developer Tools -->
-          <div class="glass-card skill-cat-card tilt-card reveal delay-1">
-            <div class="skill-cat-header">
-              <div class="skill-cat-icon">🔧</div>
-              <h3 class="skill-cat-title">Developer Tools</h3>
-            </div>
-            <div class="skill-pills">
-              <span class="skill-tag">Git</span>
-              <span class="skill-tag">GitHub</span>
-              <span class="skill-tag">VS Code</span>
-              <span class="skill-tag">Web3Forms</span>
-              <span class="skill-tag">Postman</span>
-              <span class="skill-tag">Windows OS</span>
-            </div>
-            <div class="skill-bar-track" style="margin-top:1rem;">
-              <div class="skill-bar-fill" data-progress="94%"></div>
-            </div>
-          </div>
-
-          <!-- Principles -->
-          <div class="glass-card skill-cat-card tilt-card reveal delay-2">
-            <div class="skill-cat-header">
-              <div class="skill-cat-icon">🛡️</div>
-              <h3 class="skill-cat-title">Core Principles</h3>
-            </div>
-            <div class="skill-pills">
-              <span class="skill-tag">Web Accessibility (WCAG)</span>
-              <span class="skill-tag">OS Automation</span>
-              <span class="skill-tag">Speech &amp; Voice NLP</span>
-              <span class="skill-tag">SEO Best Practices</span>
-              <span class="skill-tag">Clean Code</span>
-            </div>
-            <div class="skill-bar-track" style="margin-top:1rem;">
-              <div class="skill-bar-fill" data-progress="89%"></div>
-            </div>
-          </div>
-
-        </div>
-      </div>
-    </section>
-
-    <!-- PROJECTS SECTION -->
-    <section id="projects" class="section" aria-label="Featured Projects">
-      <div class="container">
-        <div class="section-header reveal">
-          <span class="section-tag">PORTFOLIO WORK</span>
-          <h2 class="section-title">Featured Projects</h2>
-          <p class="section-subtitle">Real-world web applications and automated systems engineered for performance.</p>
-        </div>
-
-        <!-- Filter Pills -->
-        <div class="project-filter-bar reveal">
-          <button class="filter-btn active" data-filter="all">All Projects</button>
-          <button class="filter-btn" data-filter="react">React</button>
-          <button class="filter-btn" data-filter="node">Node.js</button>
-          <button class="filter-btn" data-filter="python">Python</button>
-          <button class="filter-btn" data-filter="javascript">JavaScript</button>
-        </div>
-
-        <!-- Featured Project Hero Showcase Card -->
-        <div class="glass-card featured-project-card reveal">
-          <div class="featured-project-preview">
-            <div class="featured-project-preview-icon">📱</div>
-          </div>
-          <div class="featured-project-info">
-            <div class="featured-label">⭐ FEATURED HIGHLIGHT PROJECT</div>
-            <h3 class="featured-title">Social Media Platform</h3>
-            <p class="featured-desc">
-              A full-featured social media web application supporting user profiles, dynamic posts, and real-time interactions with a responsive modern UI deployed on Vercel.
+          <div class="gsap-reveal">
+            <p class="about-sub-copy">
+              Currently pursuing B.E. Computer Science &amp; Engineering at R.M.D. Engineering College. Across 3 online internships (CodeAlpha, CodSoft, Thiranex) and 10 technical certifications, my focus remains constant: disciplined code, bold typography, and uncompromising speed.
             </p>
-            <div class="featured-problem">
-              <strong>Problem Solved:</strong> Engineered to provide a smooth, modern social experience with zero full-page reloads, robust profile management, and scalable cloud deployment.
-            </div>
-            <div class="skill-pills" style="margin-bottom:1.5rem;">
-              <span class="skill-tag">JavaScript</span>
-              <span class="skill-tag">Node.js</span>
-              <span class="skill-tag">Express</span>
-              <span class="skill-tag">Vercel</span>
-            </div>
-            <div class="project-links">
-              <a href="https://code-alpha-social-media-platform-self.vercel.app" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">Live Demo ↗</a>
-              <a href="https://github.com/praveen542spk-ship-it/CodeAlpha_Social-Media-Platform" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">Source Code 🐙</a>
+            <div class="about-meta-pill-row">
+              <a href="about.html" class="editorial-outline-btn">Full Profile ↗</a>
+              <a href="resume.html" target="_blank" class="editorial-outline-btn">Resume PDF ↗</a>
             </div>
           </div>
-        </div>
-
-        <!-- All Projects Grid (3 Columns) -->
-        <div class="projects-grid">
-
-          <!-- Project 1: Job Tracker -->
-          <div class="project-card-wrapper" data-tags="react node">
-            <div class="glass-card project-card reveal">
-              <div class="project-thumb-box">💼</div>
-              <div class="project-card-body">
-                <div class="skill-pills" style="margin-bottom:0.75rem;">
-                  <span class="skill-tag">React</span>
-                  <span class="skill-tag">Node.js</span>
-                  <span class="skill-tag">Express</span>
-                  <span class="skill-tag">MongoDB</span>
-                </div>
-                <h3 class="project-card-title">Job Application Tracker</h3>
-                <p class="project-card-desc">
-                  Full-stack tracking dashboard featuring a custom Kanban drag-and-drop pipeline board, calendar status filters, and resume management.
-                </p>
-                <p class="project-problem-text">
-                  <strong>Problem Solved:</strong> Helps job seekers organize active applications and track status updates efficiently.
-                </p>
-                <div class="project-card-footer">
-                  <a href="https://job-app-delta-three.vercel.app/" target="_blank" rel="noopener noreferrer" class="project-link-item">Live Demo ↗</a>
-                  <a href="https://github.com/praveen542spk-ship-it/job-app" target="_blank" rel="noopener noreferrer" class="project-link-item">GitHub Code 🐙</a>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <!-- Project 2: Jarvis Voice Assistant -->
-          <div class="project-card-wrapper" data-tags="python">
-            <div class="glass-card project-card reveal delay-1">
-              <div class="project-thumb-box">🎙️</div>
-              <div class="project-card-body">
-                <div class="skill-pills" style="margin-bottom:0.75rem;">
-                  <span class="skill-tag">Python</span>
-                  <span class="skill-tag">SpeechRecognition</span>
-                  <span class="skill-tag">NLP</span>
-                  <span class="skill-tag">Automation</span>
-                </div>
-                <h3 class="project-card-title">Jarvis AI Voice Assistant</h3>
-                <p class="project-card-desc">
-                  Intelligent desktop voice assistant that automates OS tasks, opens desktop applications, runs web searches, and handles offline operations.
-                </p>
-                <p class="project-problem-text">
-                  <strong>Problem Solved:</strong> Streamlines daily desktop operations through hands-free voice automation commands.
-                </p>
-                <div class="project-card-footer">
-                  <a href="https://github.com/praveen542spk-ship-it/Jarvis-AI-Voice-Assistant" target="_blank" rel="noopener noreferrer" class="project-link-item">GitHub Code 🐙</a>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <!-- Project 3: E-Commerce MERN App -->
-          <div class="project-card-wrapper" data-tags="react node">
-            <div class="glass-card project-card reveal delay-2">
-              <div class="project-thumb-box">🛒</div>
-              <div class="project-card-body">
-                <div class="skill-pills" style="margin-bottom:0.75rem;">
-                  <span class="skill-tag">React</span>
-                  <span class="skill-tag">Node.js</span>
-                  <span class="skill-tag">Express</span>
-                  <span class="skill-tag">MongoDB</span>
-                </div>
-                <h3 class="project-card-title">E-Commerce Application</h3>
-                <p class="project-card-desc">
-                  Responsive MERN stack e-commerce web app featuring JWT authentication, dynamic cart management, catalog search, and admin inventory control.
-                </p>
-                <p class="project-problem-text">
-                  <strong>Problem Solved:</strong> Provides a secure end-to-end shopping workflow and administrative product management.
-                </p>
-                <div class="project-card-footer">
-                  <a href="https://github.com/praveen542spk-ship-it/ecom-app" target="_blank" rel="noopener noreferrer" class="project-link-item">GitHub Code 🐙</a>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <!-- Project 4: Community Hub -->
-          <div class="project-card-wrapper" data-tags="javascript node">
-            <div class="glass-card project-card reveal">
-              <div class="project-thumb-box">🌐</div>
-              <div class="project-card-body">
-                <div class="skill-pills" style="margin-bottom:0.75rem;">
-                  <span class="skill-tag">JavaScript</span>
-                  <span class="skill-tag">Node.js</span>
-                  <span class="skill-tag">HTML5</span>
-                  <span class="skill-tag">CSS3</span>
-                </div>
-                <h3 class="project-card-title">Community Hub</h3>
-                <p class="project-card-desc">
-                  Community-driven web platform designed for group discussions, member profiles, and collaborative content sharing.
-                </p>
-                <p class="project-problem-text">
-                  <strong>Problem Solved:</strong> Connects community members in an accessible digital environment for knowledge exchange.
-                </p>
-                <div class="project-card-footer">
-                  <a href="https://github.com/praveen542spk-ship-it/CodeAlpha_community-Hub" target="_blank" rel="noopener noreferrer" class="project-link-item">GitHub Code 🐙</a>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <!-- Project 5: To-Do App -->
-          <div class="project-card-wrapper" data-tags="react">
-            <div class="glass-card project-card reveal delay-1">
-              <div class="project-thumb-box">✅</div>
-              <div class="project-card-body">
-                <div class="skill-pills" style="margin-bottom:0.75rem;">
-                  <span class="skill-tag">React</span>
-                  <span class="skill-tag">CSS3</span>
-                  <span class="skill-tag">LocalStorage</span>
-                </div>
-                <h3 class="project-card-title">To-Do Productivity App</h3>
-                <p class="project-card-desc">
-                  High-performance task management application featuring task grouping, priority levels, status filters, and offline data persistence.
-                </p>
-                <p class="project-problem-text">
-                  <strong>Problem Solved:</strong> Prevents task oversight with immediate local data retention and status tracking.
-                </p>
-                <div class="project-card-footer">
-                  <a href="https://praveen542spk-ship-it.github.io/To-Do/" target="_blank" rel="noopener noreferrer" class="project-link-item">Live Demo ↗</a>
-                  <a href="https://github.com/praveen542spk-ship-it/To-Do" target="_blank" rel="noopener noreferrer" class="project-link-item">GitHub 🐙</a>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <!-- Project 6: Weather Dashboard -->
-          <div class="project-card-wrapper" data-tags="react">
-            <div class="glass-card project-card reveal delay-2">
-              <div class="project-thumb-box">🌤️</div>
-              <div class="project-card-body">
-                <div class="skill-pills" style="margin-bottom:0.75rem;">
-                  <span class="skill-tag">React</span>
-                  <span class="skill-tag">OpenWeather API</span>
-                  <span class="skill-tag">Geolocation</span>
-                </div>
-                <h3 class="project-card-title">Weather Forecast Dashboard</h3>
-                <p class="project-card-desc">
-                  Dynamic meteorological reporting application fetching real-time weather data with automatic HTML5 geolocation detection and adaptive themes.
-                </p>
-                <p class="project-problem-text">
-                  <strong>Problem Solved:</strong> Delivers instant weather alerts and regional forecasts with zero latency.
-                </p>
-                <div class="project-card-footer">
-                  <a href="https://praveen542spk-ship-it.github.io/weather-dashboard/weather-dashboard/" target="_blank" rel="noopener noreferrer" class="project-link-item">Live Demo ↗</a>
-                  <a href="https://github.com/praveen542spk-ship-it/weather-dashboard" target="_blank" rel="noopener noreferrer" class="project-link-item">GitHub 🐙</a>
-                </div>
-              </div>
-            </div>
-          </div>
-
-        </div>
-
-        <div id="no-projects-found" style="display:none; text-align:center; padding:3rem; color:var(--text-muted);">
-          No projects found for the selected technology filter.
         </div>
       </div>
     </section>
 
-    <!-- ACHIEVEMENTS & CERTIFICATIONS SECTION (STACKED 3D CARD DECK) -->
-    <section id="achievements" class="section achievements-section">
-      <div class="container">
-        
-        <div class="section-header reveal">
-          <span class="section-tag">RECOGNITION &amp; CERTIFICATIONS</span>
-          <h2 class="section-title">Internships &amp; Industry Certifications</h2>
-          <p class="section-subtitle">Tap or click any certificate card to cycle through my verified credentials, or use the navigation controls below.</p>
+    <!-- ======================================================================
+         SECTION 3 — PURPOSE AND IMPACT (6–8s)
+         ====================================================================== -->
+    <section class="purpose-section" aria-label="Purpose and Impact">
+      <div class="purpose-split">
+        <div class="purpose-media">
+          <img src="assets/editorial/purpose-portrait.jpg" alt="Cinematic Crimson Profile Portrait" loading="lazy" />
         </div>
 
-        <div class="cert-deck-wrapper reveal">
-          <div class="cert-deck-stage" id="cert-deck-stage">
-            <div class="cert-deck-cards" id="cert-deck-cards">
+        <div class="purpose-content">
+          <span class="section-label gsap-reveal">02 / PHILOSOPHY</span>
+          <h2 class="purpose-heading reveal-heading">
+            <span class="clip-mask"><span class="clip-line">DESIGN WITH</span></span>
+            <span class="clip-mask"><span class="clip-line">PURPOSE, <span style="color:var(--accent-red);">IMPACT.</span></span></span>
+          </h2>
+          <p class="purpose-text gsap-reveal">
+            Every pixel, motion curve, and backend route should earn its place. I combine intentional visual storytelling with scalable MERN-stack and Python engineering to ship software that feels alive, communicates clearly, and solves real friction for end users.
+          </p>
 
-              <!-- Card 1: CodeAlpha -->
-              <div class="glass-card achievement-card cert-deck-card" data-index="0">
-                <div class="achievement-header">
-                  <div class="achievement-badge-icon">💼</div>
-                  <span class="achievement-date">2026</span>
-                </div>
-                <h3 class="achievement-title">CodeAlpha</h3>
-                <div class="achievement-issuer">Full Stack Development Intern · Online Internship</div>
-                <ul class="achievement-details">
-                  <li>Completed two full-stack web development projects — Social Media Platform &amp; Community Hub.</li>
-                  <li>Engineered and deployed real-world JavaScript/Node.js applications demonstrating full product development lifecycle.</li>
-                  <li>Earned official Internship Completion Certificate.</li>
-                </ul>
-                <div class="cert-card-footer">
-                  <a href="assets/certificates/codealpha-certificate.pdf" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm cert-btn">
-                    View Certificate PDF 📜
-                  </a>
-                </div>
-              </div>
-
-              <!-- Card 2: CodSoft -->
-              <div class="glass-card achievement-card cert-deck-card" data-index="1">
-                <div class="achievement-header">
-                  <div class="achievement-badge-icon">💻</div>
-                  <span class="achievement-date">2025</span>
-                </div>
-                <h3 class="achievement-title">CodSoft</h3>
-                <div class="achievement-issuer">Web Developer Intern · Online Internship</div>
-                <ul class="achievement-details">
-                  <li>Developed and delivered responsive web development projects during the internship.</li>
-                  <li>Strengthened core capabilities in HTML5, CSS3, JavaScript, and user experience design.</li>
-                  <li>Earned official Internship Completion Certificate.</li>
-                </ul>
-                <div class="cert-card-footer">
-                  <a href="assets/certificates/codsoft-certificate.pdf" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm cert-btn">
-                    View Certificate PDF 📜
-                  </a>
-                </div>
-              </div>
-
-              <!-- Card 3: Thiranex -->
-              <div class="glass-card achievement-card cert-deck-card" data-index="2">
-                <div class="achievement-header">
-                  <div class="achievement-badge-icon">🚀</div>
-                  <span class="achievement-date">Jun 2026</span>
-                </div>
-                <h3 class="achievement-title">Thiranex</h3>
-                <div class="achievement-issuer">Web Developer Intern · Online Internship</div>
-                <ul class="achievement-details">
-                  <li>Delivered front-end and web engineering tasks in a remote team environment.</li>
-                  <li>Applied core web development practices to build accessible interface components.</li>
-                  <li>Earned official Internship Completion Certificate.</li>
-                </ul>
-                <div class="cert-card-footer">
-                  <a href="assets/certificates/thiranex-certificate.pdf" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm cert-btn">
-                    View Certificate PDF 📜
-                  </a>
-                </div>
-              </div>
-
-              <!-- Card 4: Infosys CSS3 -->
-              <div class="glass-card achievement-card cert-deck-card" data-index="3">
-                <div class="achievement-header">
-                  <div class="achievement-badge-icon">📜</div>
-                  <span class="achievement-date">Nov 2025</span>
-                </div>
-                <h3 class="achievement-title">Infosys Springboard — CSS3</h3>
-                <div class="achievement-issuer">Infosys Ltd. · Certification</div>
-                <ul class="achievement-details">
-                  <li>Mastered CSS3 layout models, Flexbox, CSS Grid, keyframe animations, and media query responsiveness.</li>
-                  <li>Passed official assessment on modern UI styling principles.</li>
-                </ul>
-                <div class="cert-card-footer">
-                  <a href="assets/certificates/infosys-css3.pdf" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm cert-btn">
-                    View Certificate PDF 📜
-                  </a>
-                </div>
-              </div>
-
-              <!-- Card 5: Infosys Java -->
-              <div class="glass-card achievement-card cert-deck-card" data-index="4">
-                <div class="achievement-header">
-                  <div class="achievement-badge-icon">☕</div>
-                  <span class="achievement-date">Feb 2026</span>
-                </div>
-                <h3 class="achievement-title">Infosys Springboard — Java Programming</h3>
-                <div class="achievement-issuer">Infosys Ltd. · Certification</div>
-                <ul class="achievement-details">
-                  <li>Certified in Java fundamentals, Object-Oriented Programming (OOP), exception handling, and collections.</li>
-                  <li>Demonstrated proficiency in algorithmic problem solving and class architecture.</li>
-                </ul>
-                <div class="cert-card-footer">
-                  <a href="assets/certificates/infosys-java.pdf" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm cert-btn">
-                    View Certificate PDF 📜
-                  </a>
-                </div>
-              </div>
-
-              <!-- Card 6: NPTEL Soft Skills -->
-              <div class="glass-card achievement-card cert-deck-card" data-index="5">
-                <div class="achievement-header">
-                  <div class="achievement-badge-icon">🎓</div>
-                  <span class="achievement-date">2025</span>
-                </div>
-                <h3 class="achievement-title">NPTEL — Soft Skills Development</h3>
-                <div class="achievement-issuer">IIT / NPTEL · Certification</div>
-                <ul class="achievement-details">
-                  <li>Completed coursework on professional workplace communication, leadership, and technical presentation skills.</li>
-                  <li>Certified by National Programme on Technology Enhanced Learning (NPTEL).</li>
-                </ul>
-                <div class="cert-card-footer">
-                  <a href="assets/certificates/nptel-certificate.pdf" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm cert-btn">
-                    View Certificate PDF 📜
-                  </a>
-                </div>
-              </div>
-
-              <!-- Card 7: HP LIFE AI -->
-              <div class="glass-card achievement-card cert-deck-card" data-index="6">
-                <div class="achievement-header">
-                  <div class="achievement-badge-icon">🤖</div>
-                  <span class="achievement-date">Aug 2026</span>
-                </div>
-                <h3 class="achievement-title">HP LIFE — AI for Beginners</h3>
-                <div class="achievement-issuer">HP Foundation · Online Certification</div>
-                <ul class="achievement-details">
-                  <li>Studied artificial intelligence fundamentals, business data applications, and technological implications.</li>
-                  <li>Explored ethical considerations and AI implementations across modern enterprises.</li>
-                  <li style="font-family:var(--font-mono); font-size:0.75rem; color:var(--text-subtle);">Serial: fa62729a-7e94-4dd9-94ca-d200efa4099f</li>
-                </ul>
-                <div class="cert-card-footer">
-                  <a href="assets/certificates/hp-life-ai-beginners.pdf" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm cert-btn">
-                    View Certificate PDF 📜
-                  </a>
-                </div>
-              </div>
-
-              <!-- Card 8: MongoDB Basics -->
-              <div class="glass-card achievement-card cert-deck-card" data-index="7">
-                <div class="achievement-header">
-                  <div class="achievement-badge-icon">🍃</div>
-                  <span class="achievement-date">Jul 2026</span>
-                </div>
-                <h3 class="achievement-title">MongoDB — Basics for Students</h3>
-                <div class="achievement-issuer">MongoDB Inc. · Credly Certification</div>
-                <ul class="achievement-details">
-                  <li>Certified in MongoDB NoSQL document database architecture, CRUD operations, indexing, and data modeling.</li>
-                </ul>
-                <div class="cert-card-footer">
-                  <a href="assets/certificates/mongodb-basics.pdf" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm cert-btn">
-                    View Certificate PDF 📜
-                  </a>
-                  <a href="https://www.credly.com/badges/b2bb85c0-ebb3-4523-b217-8527dd15af56" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm cert-btn">
-                    Credly Badge ↗
-                  </a>
-                </div>
-              </div>
-
-              <!-- Card 9: MongoDB AI Strategy -->
-              <div class="glass-card achievement-card cert-deck-card" data-index="8">
-                <div class="achievement-header">
-                  <div class="achievement-badge-icon">💡</div>
-                  <span class="achievement-date">Jul 2026</span>
-                </div>
-                <h3 class="achievement-title">MongoDB — AI &amp; Resilient AI Strategy</h3>
-                <div class="achievement-issuer">MongoDB Inc. · Credly Certification</div>
-                <ul class="achievement-details">
-                  <li>Certified in leveraging MongoDB for resilient AI data strategies, vector search, and AI integration architectures.</li>
-                </ul>
-                <div class="cert-card-footer">
-                  <a href="assets/certificates/mongodb-ai-strategy.pdf" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm cert-btn">
-                    View Certificate PDF 📜
-                  </a>
-                  <a href="https://www.credly.com/go/PxnAZG7R" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm cert-btn">
-                    Credly Badge ↗
-                  </a>
-                </div>
-              </div>
-
-              <!-- Card 10: CodeTantra C++ -->
-              <div class="glass-card achievement-card cert-deck-card" data-index="9">
-                <div class="achievement-header">
-                  <div class="achievement-badge-icon">⚡</div>
-                  <span class="achievement-date">2026</span>
-                </div>
-                <h3 class="achievement-title">CodeTantra — C++ Programming</h3>
-                <div class="achievement-issuer">CodeTantra Learning Platform · Certification</div>
-                <ul class="achievement-details">
-                  <li>Certified in C++ fundamentals, Object-Oriented Programming (OOP), pointers, memory management, and Standard Template Library (STL).</li>
-                  <li>Completed hands-on practical coding assessments on the CodeTantra interactive engine.</li>
-                </ul>
-                <div class="cert-card-footer">
-                  <a href="assets/certificates/codetantra-cpp.pdf" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm cert-btn">
-                    View Certificate PDF 📜
-                  </a>
-                </div>
-              </div>
-
-              <!-- Card 11: CodeTantra DSA -->
-              <div class="glass-card achievement-card cert-deck-card" data-index="10">
-                <div class="achievement-header">
-                  <div class="achievement-badge-icon">🌲</div>
-                  <span class="achievement-date">2026</span>
-                </div>
-                <h3 class="achievement-title">CodeTantra — Data Structures &amp; Algorithms</h3>
-                <div class="achievement-issuer">CodeTantra Learning Platform · Certification</div>
-                <ul class="achievement-details">
-                  <li>Certified in Data Structures &amp; Algorithms covering arrays, linked lists, stacks, queues, trees, graphs, sorting, and algorithmic optimization.</li>
-                  <li>Mastered interactive problem solving and algorithmic analysis.</li>
-                </ul>
-                <div class="cert-card-footer">
-                  <a href="assets/certificates/codetantra-dsa.pdf" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm cert-btn">
-                    View Certificate PDF 📜
-                  </a>
-                </div>
-              </div>
-
-              <!-- Card 12: CodeTantra Java -->
-              <div class="glass-card achievement-card cert-deck-card" data-index="11">
-                <div class="achievement-header">
-                  <div class="achievement-badge-icon">☕</div>
-                  <span class="achievement-date">2026</span>
-                </div>
-                <h3 class="achievement-title">CodeTantra — Java Programming</h3>
-                <div class="achievement-issuer">CodeTantra Learning Platform · Certification</div>
-                <ul class="achievement-details">
-                  <li>Certified in Core Java syntax, Object-Oriented Programming (OOP), exception handling, collection frameworks, and multithreading.</li>
-                  <li>Demonstrated hands-on proficiency through interactive automated grading test suites.</li>
-                </ul>
-                <div class="cert-card-footer">
-                  <a href="assets/certificates/codetantra-java.pdf" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm cert-btn">
-                    View Certificate PDF 📜
-                  </a>
-                </div>
-              </div>
-
-              <!-- Card 13: CodeTantra SDP -->
-              <div class="glass-card achievement-card cert-deck-card" data-index="12">
-                <div class="achievement-header">
-                  <div class="achievement-badge-icon">🎯</div>
-                  <span class="achievement-date">2026</span>
-                </div>
-                <h3 class="achievement-title">CodeTantra — Skill Development Program (SDP)</h3>
-                <div class="achievement-issuer">CodeTantra Learning Platform · Certification</div>
-                <ul class="achievement-details">
-                  <li>Completed comprehensive Skill Development Program (SDP) focused on practical software engineering and core programming mastery.</li>
-                  <li>Earned official CodeTantra SDP Certificate of Excellence.</li>
-                </ul>
-                <div class="cert-card-footer">
-                  <a href="assets/certificates/codetantra-sdp.pdf" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm cert-btn">
-                    View Certificate PDF 📜
-                  </a>
-                </div>
-              </div>
-
+          <div class="purpose-pillars gsap-reveal">
+            <div class="purpose-pillar">
+              <strong>Architecture</strong>
+              <span>MERN Stack, REST APIs &amp; Modular UI</span>
+            </div>
+            <div class="purpose-pillar">
+              <strong>Motion &amp; Craft</strong>
+              <span>GSAP Scroll Choreography &amp; Swiss Grid</span>
+            </div>
+            <div class="purpose-pillar">
+              <strong>Intelligence</strong>
+              <span>Python NLP &amp; Voice Automation</span>
+            </div>
+            <div class="purpose-pillar">
+              <strong>Verification</strong>
+              <span>10 Certs · 8.47 CGPA · 3 Internships</span>
             </div>
           </div>
-
-          <!-- Controls & Pagination -->
-          <div class="cert-deck-controls">
-            <button id="cert-prev-btn" class="cert-control-btn" aria-label="Previous certificate" title="Previous Certificate">← Prev</button>
-            
-            <div class="cert-deck-dots" id="cert-deck-dots">
-              <!-- Rendered via JS -->
-            </div>
-            
-            <span class="cert-deck-counter" id="cert-deck-counter">1 / 9</span>
-            
-            <button id="cert-next-btn" class="cert-control-btn cert-control-next" aria-label="Next certificate" title="Next Certificate">Next →</button>
-          </div>
-          <div class="cert-deck-hint">
-            <span>💡 Click card to flip stack · Swipe on mobile · Arrow keys</span>
-          </div>
-
         </div>
       </div>
     </section>
 
-    <!-- EDUCATION SECTION WITH MARKSHEET VIEWER -->
-    <section id="education" class="section" aria-label="Education">
-      <div class="container">
-        <div class="section-header reveal">
-          <span class="section-tag">ACADEMIC BACKGROUND</span>
-          <h2 class="section-title">Education &amp; Academic Marksheets</h2>
-          <p class="section-subtitle">Formal academic qualifications with verified official marksheets and scorecards.</p>
+    <!-- ======================================================================
+         SECTION 4 — CREATIVE PROCESS (8–11s)
+         ====================================================================== -->
+    <section class="process-section" aria-label="Creative Process">
+      <div class="editorial-container process-grid">
+        <div class="process-portrait-sticky gsap-reveal">
+          <img src="assets/editorial/process-portrait.jpg" alt="Creative Process Studio Lighting" loading="lazy" />
+          <div class="process-portrait-overlay" aria-hidden="true"></div>
         </div>
 
-        <div class="education-grid" style="display:grid; grid-template-columns:repeat(auto-fit, minmax(320px, 1fr)); gap:1.75rem; max-width:1100px; margin:0 auto;">
-          
-          <!-- College Degree Card -->
-          <div class="glass-card reveal" style="padding:1.8rem; display:flex; flex-direction:column; justify-content:space-between;">
+        <div>
+          <span class="section-label gsap-reveal">03 / METHODOLOGY</span>
+          <h2 class="process-heading reveal-heading">
+            <span class="clip-mask"><span class="clip-line">INSIDE THE PROCESS</span></span>
+            <span class="clip-mask"><span class="clip-line">BEHIND MY <span style="color:var(--accent-red);">BEST WORK.</span></span></span>
+          </h2>
+
+          <div class="process-list">
+            <div class="process-row">
+              <span class="process-num">01</span>
+              <h3 class="process-title">Creative Strategy</h3>
+              <p class="process-desc">Defining product objectives, user pain points, and architectural clarity before writing a single line.</p>
+            </div>
+            <div class="process-row">
+              <span class="process-num">02</span>
+              <h3 class="process-title">Visual Identity</h3>
+              <p class="process-desc">Establishing bold typographic hierarchy, disciplined contrast ratios, and recognizable visual signatures.</p>
+            </div>
+            <div class="process-row">
+              <span class="process-num">03</span>
+              <h3 class="process-title">Art Direction</h3>
+              <p class="process-desc">Framing editorial layouts, atmospheric lighting, and spatial pacing that command immediate focus.</p>
+            </div>
+            <div class="process-row">
+              <span class="process-num">04</span>
+              <h3 class="process-title">Digital Experiences</h3>
+              <p class="process-desc">Engineering responsive React interfaces, Node.js APIs, and 60FPS interactive motion loops.</p>
+            </div>
+            <div class="process-row">
+              <span class="process-num">05</span>
+              <h3 class="process-title">Design Philosophy</h3>
+              <p class="process-desc">Minimalist precision paired with purposeful engineering — zero noise, maximum functional impact.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         SECTION 5 — SELECTED PROJECTS (11–13s)
+         ====================================================================== -->
+    <section id="work" class="work-section" aria-label="Selected Projects">
+      <div class="editorial-container">
+        <div class="work-header">
+          <div>
+            <span class="section-label gsap-reveal">04 / SELECTED ARCHIVE</span>
+            <h2 class="work-heading reveal-heading">
+              <span class="clip-mask"><span class="clip-line">SELECTED <span style="color:var(--accent-red);">WORK.</span></span></span>
+            </h2>
+          </div>
+
+          <a href="projects.html" class="editorial-outline-btn gsap-reveal">View All 7+ Builds ↗</a>
+        </div>
+
+        <div class="work-asym-grid">
+          <!-- Card 1 (Dark) -->
+          <article class="project-editorial-card card-dark">
+            <a href="https://code-alpha-social-media-platform-self.vercel.app" target="_blank" rel="noopener noreferrer" class="project-media-box">
+              <img src="assets/editorial/proj-social.jpg" alt="Social Media Platform Editorial Visual" loading="lazy" />
+              <span class="project-year-badge">2026</span>
+            </a>
+            <div class="project-card-body">
+              <div class="project-meta-line">
+                <span>Full-Stack Web Platform</span>
+                <span>Vercel / Express</span>
+              </div>
+              <h3 class="project-editorial-title">Social Media Platform</h3>
+              <p class="project-editorial-desc">
+                Real-time social publishing application built with interactive feeds, user profiles, dynamic comment pipelines, and responsive mobile-ready architecture.
+              </p>
+              <div class="project-card-actions">
+                <a href="https://code-alpha-social-media-platform-self.vercel.app" target="_blank" rel="noopener noreferrer" class="project-action-link">Live Demo ↗</a>
+                <a href="https://github.com/praveen542spk-ship-it/CodeAlpha_Social-Media-Platform" target="_blank" rel="noopener noreferrer" class="project-action-link">GitHub Code ↗</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Card 2 (Deep Crimson + Offset) -->
+          <article class="project-editorial-card card-crimson is-offset">
+            <a href="https://job-app-delta-three.vercel.app/" target="_blank" rel="noopener noreferrer" class="project-media-box">
+              <img src="assets/editorial/proj-jobtracker.jpg" alt="Job Application Tracker Editorial Visual" loading="lazy" />
+              <span class="project-year-badge">2026</span>
+            </a>
+            <div class="project-card-body">
+              <div class="project-meta-line">
+                <span>MERN Stack Kanban System</span>
+                <span>React / MongoDB</span>
+              </div>
+              <h3 class="project-editorial-title">Job Application Tracker</h3>
+              <p class="project-editorial-desc">
+                Interactive drag-and-drop Kanban pipeline engineered for job seekers to track interview stages, application dates, and resume status in one unified dashboard.
+              </p>
+              <div class="project-card-actions">
+                <a href="https://job-app-delta-three.vercel.app/" target="_blank" rel="noopener noreferrer" class="project-action-link">Live Demo ↗</a>
+                <a href="https://github.com/praveen542spk-ship-it/job-app" target="_blank" rel="noopener noreferrer" class="project-action-link">GitHub Code ↗</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Card 3 (Deep Crimson) -->
+          <article class="project-editorial-card card-crimson">
+            <a href="https://github.com/praveen542spk-ship-it/Jarvis-AI-Voice-Assistant" target="_blank" rel="noopener noreferrer" class="project-media-box">
+              <img src="assets/editorial/proj-jarvis.jpg" alt="Jarvis AI Voice Assistant Acoustic Artwork" loading="lazy" />
+              <span class="project-year-badge">2025</span>
+            </a>
+            <div class="project-card-body">
+              <div class="project-meta-line">
+                <span>AI Voice &amp; OS Automation</span>
+                <span>Python / NLP</span>
+              </div>
+              <h3 class="project-editorial-title">Jarvis Voice AI</h3>
+              <p class="project-editorial-desc">
+                Intelligent desktop voice assistant combining real-time speech recognition, intent parsing, and automated OS task execution with fast offline fallback.
+              </p>
+              <div class="project-card-actions">
+                <a href="https://github.com/praveen542spk-ship-it/Jarvis-AI-Voice-Assistant" target="_blank" rel="noopener noreferrer" class="project-action-link">GitHub Code ↗</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Card 4 (Dark + Offset) -->
+          <article class="project-editorial-card card-dark is-offset">
+            <a href="https://github.com/praveen542spk-ship-it/ecom-app" target="_blank" rel="noopener noreferrer" class="project-media-box">
+              <img src="assets/editorial/proj-ecommerce.jpg" alt="E-Commerce MERN Application Visual" loading="lazy" />
+              <span class="project-year-badge">2026</span>
+            </a>
+            <div class="project-card-body">
+              <div class="project-meta-line">
+                <span>E-Commerce Architecture</span>
+                <span>MERN / JWT Auth</span>
+              </div>
+              <h3 class="project-editorial-title">E-Commerce Storefront</h3>
+              <p class="project-editorial-desc">
+                Full-featured commerce platform equipped with dynamic inventory filtering, persistent cart management, JWT-secured checkout flows, and admin dashboards.
+              </p>
+              <div class="project-card-actions">
+                <a href="https://github.com/praveen542spk-ship-it/ecom-app" target="_blank" rel="noopener noreferrer" class="project-action-link">GitHub Code ↗</a>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         SECTION 6 — EXPERIENCE AND ACHIEVEMENTS (13–15s)
+         ====================================================================== -->
+    <section class="experience-section" aria-label="Experience and Achievements">
+      <div class="editorial-container">
+        <span class="section-label gsap-reveal">05 / CREDENTIALS &amp; MILESTONES</span>
+        <h2 class="experience-heading reveal-heading">
+          <span class="clip-mask"><span class="clip-line">EXPERIENCES<span class="red-square"></span></span></span>
+        </h2>
+
+        <div class="stats-brutalist-grid">
+          <div class="stat-brutalist-item gsap-reveal">
+            <div class="stat-big-number">
+              <span class="counter-value" data-target="2">02</span>
+              <span class="stat-dash">—</span>
+            </div>
+            <p class="stat-big-label">Years of hands-on full-stack &amp; creative engineering</p>
+          </div>
+
+          <div class="stat-brutalist-item gsap-reveal">
+            <div class="stat-big-number">
+              <span class="counter-value" data-target="7">07</span>
+              <span class="stat-dash">—</span>
+            </div>
+            <p class="stat-big-label">Shipped web, MERN &amp; AI software projects</p>
+          </div>
+
+          <div class="stat-brutalist-item gsap-reveal">
+            <div class="stat-big-number">
+              <span class="counter-value" data-target="10">10</span>
+              <span class="stat-dash">—</span>
+            </div>
+            <p class="stat-big-label">Industry certifications &amp; 3 tech internships</p>
+          </div>
+        </div>
+
+        <div class="experience-timeline-strip">
+          <div class="exp-mini-card gsap-reveal">
             <div>
-              <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:0.75rem;">
-                <div style="font-size:1.6rem;">🎓</div>
-                <span class="achievement-date">2025 — Present (2nd Year)</span>
-              </div>
-              <h3 style="font-size:1.25rem; color:var(--text-main); margin-bottom:0.25rem;">R.M.D. Engineering College</h3>
-              <p style="color:var(--accent-primary); font-weight:600; font-size:0.95rem; margin-bottom:0.6rem;">B.E. Computer Science &amp; Engineering</p>
-              
-              <!-- CGPA Highlight Badge -->
-              <div style="display:inline-flex; align-items:center; gap:0.5rem; background:rgba(99, 102, 241, 0.12); border:1px solid rgba(99, 102, 241, 0.3); padding:0.35rem 0.8rem; border-radius:var(--radius-full); margin-bottom:1rem;">
-                <span style="font-family:var(--font-mono); font-size:0.85rem; font-weight:700; color:var(--accent-primary);">⚡ CGPA: 8.47 / 10</span>
-                <span style="font-size:0.75rem; color:var(--text-muted);">(Sem 1: 8.21 | Sem 2: 8.73)</span>
-              </div>
-
-              <ul style="padding-left:1.1rem; color:var(--text-muted); font-size:0.88rem; display:grid; gap:0.4rem; margin-bottom:1.5rem;">
-                <li>Studying core computer science, algorithms, data structures, and full-stack software development.</li>
-                <li>Achieved Grade S in Data Structures &amp; Innovation Skills; Grade A+ in Java &amp; Calculus.</li>
-                <li>Completed Semester 1 &amp; Semester 2 with verified official academic result scorecards.</li>
-              </ul>
+              <span class="exp-mini-year">2026 · INTERNSHIP</span>
+              <h3 class="exp-mini-title">CodeAlpha Full-Stack</h3>
+              <p class="exp-mini-sub">Engineered Social Media Platform &amp; Community Hub using Node.js, Express, and Vercel deployments.</p>
             </div>
-            <div style="display:flex; flex-wrap:wrap; gap:0.6rem; padding-top:0.75rem; border-top:1px solid var(--border-light);">
-              <a href="assets/marksheets/college-sem1-marksheet.pdf" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm" style="flex:1; justify-content:center; font-size:0.8rem;">
-                1st Sem (8.21 GPA) 📜
-              </a>
-              <a href="assets/marksheets/college-sem2-marksheet.pdf" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm" style="flex:1; justify-content:center; font-size:0.8rem;">
-                2nd Sem (8.73 GPA) 📜
-              </a>
-            </div>
+            <a href="assets/certificates/codealpha-certificate.pdf" target="_blank" class="project-action-link" style="color:var(--accent-red);">View Certificate ↗</a>
           </div>
 
-          <!-- 12th Standard HSC Card -->
-          <div class="glass-card reveal delay-1" style="padding:1.8rem; display:flex; flex-direction:column; justify-content:space-between;">
+          <div class="exp-mini-card gsap-reveal">
             <div>
-              <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:0.75rem;">
-                <div style="font-size:1.6rem;">🏫</div>
-                <span class="achievement-date">HSC 12th Standard</span>
-              </div>
-              <h3 style="font-size:1.25rem; color:var(--text-main); margin-bottom:0.25rem;">Higher Secondary Education (12th)</h3>
-              <p style="color:var(--accent-primary); font-weight:600; font-size:0.95rem; margin-bottom:0.6rem;">State Board of School Examinations, Tamil Nadu</p>
-              
-              <!-- 12th Score Highlight Badge -->
-              <div style="display:inline-flex; align-items:center; gap:0.5rem; background:rgba(16, 185, 129, 0.12); border:1px solid rgba(16, 185, 129, 0.3); padding:0.35rem 0.8rem; border-radius:var(--radius-full); margin-bottom:1rem;">
-                <span style="font-family:var(--font-mono); font-size:0.85rem; font-weight:700; color:var(--accent-emerald);">🏆 Score: 532 / 600 (88.67%)</span>
-              </div>
-
-              <ul style="padding-left:1.1rem; color:var(--text-muted); font-size:0.88rem; display:grid; gap:0.4rem; margin-bottom:1.5rem;">
-                <li>Specialized in Mathematics (91/100), Chemistry (98/100), Tamil (92/100), and Physics (88/100).</li>
-                <li>Earned official 12th Standard Higher Secondary Mark Statement.</li>
-              </ul>
+              <span class="exp-mini-year">2025 — 2026 · INTERNSHIPS</span>
+              <h3 class="exp-mini-title">CodSoft &amp; Thiranex</h3>
+              <p class="exp-mini-sub">Delivered responsive JavaScript interfaces, accessible layout architecture, and interactive web applications.</p>
             </div>
-            <div style="padding-top:0.75rem; border-top:1px solid var(--border-light);">
-              <a href="assets/marksheets/hsc-12th-marksheet.pdf" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm" style="width:100%; justify-content:center; font-size:0.8rem;">
-                View 12th Marksheet (532/600) 📜
-              </a>
-            </div>
+            <a href="assets/certificates/codsoft-certificate.pdf" target="_blank" class="project-action-link" style="color:var(--accent-red);">View Certificate ↗</a>
           </div>
 
-          <!-- 10th Standard SSLC Card -->
-          <div class="glass-card reveal delay-2" style="padding:1.8rem; display:flex; flex-direction:column; justify-content:space-between;">
+          <div class="exp-mini-card gsap-reveal">
             <div>
-              <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:0.75rem;">
-                <div style="font-size:1.6rem;">📜</div>
-                <span class="achievement-date">SSLC 10th Standard</span>
-              </div>
-              <h3 style="font-size:1.25rem; color:var(--text-main); margin-bottom:0.25rem;">Secondary School Leaving Certificate (10th)</h3>
-              <p style="color:var(--accent-primary); font-weight:600; font-size:0.95rem; margin-bottom:0.6rem;">State Board of School Examinations, Tamil Nadu</p>
-              
-              <!-- 10th Score Highlight Badge -->
-              <div style="display:inline-flex; align-items:center; gap:0.5rem; background:rgba(6, 182, 212, 0.12); border:1px solid rgba(6, 182, 212, 0.3); padding:0.35rem 0.8rem; border-radius:var(--radius-full); margin-bottom:1rem;">
-                <span style="font-family:var(--font-mono); font-size:0.85rem; font-weight:700; color:var(--accent-cyan);">🎓 Score: 442 / 500 (88.40%)</span>
-              </div>
-
-              <ul style="padding-left:1.1rem; color:var(--text-muted); font-size:0.88rem; display:grid; gap:0.4rem; margin-bottom:1.5rem;">
-                <li>Completed Secondary School Leaving Certificate (SSLC) with 88.40% distinction.</li>
-                <li>Earned official SSLC 10th Standard Mark Statement.</li>
-              </ul>
+              <span class="exp-mini-year">2025 — 2026 · CERTIFICATIONS</span>
+              <h3 class="exp-mini-title">CodeTantra · MongoDB · Infosys</h3>
+              <p class="exp-mini-sub">Verified credentials in C++, DSA, Java, SDP, MongoDB NoSQL/AI Strategy, HP LIFE AI &amp; NPTEL (8.47 CGPA).</p>
             </div>
-            <div style="padding-top:0.75rem; border-top:1px solid var(--border-light);">
-              <a href="assets/marksheets/sslc-10th-marksheet.pdf" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm" style="width:100%; justify-content:center; font-size:0.8rem;">
-                View 10th Marksheet (442/500) 📜
-              </a>
-            </div>
+            <button data-open-vault class="project-action-link" style="color:var(--accent-red); text-align:left;">Open Credentials Vault (14 Docs) ↗</button>
           </div>
-
         </div>
       </div>
     </section>
 
-    <!-- JOURNEY / EXPERIENCE TIMELINE SECTION -->
-    <section id="journey" class="section" aria-label="Developer Journey">
-      <div class="container">
-        <div class="section-header reveal">
-          <span class="section-tag">EVOLUTION</span>
-          <h2 class="section-title">My Developer Journey</h2>
-          <p class="section-subtitle">Key milestones in learning, building, and growing as an engineer.</p>
+    <!-- ======================================================================
+         SECTION 7 — SKILLS AND SERVICES (15–17s)
+         ====================================================================== -->
+    <section id="services" class="services-section" aria-label="Skills and Services">
+      <div class="editorial-container">
+        <div class="services-header">
+          <div>
+            <span class="section-label gsap-reveal">06 / CAPABILITIES</span>
+            <h2 class="services-heading reveal-heading">
+              <span class="clip-mask"><span class="clip-line">SKILLS &amp; <span style="color:var(--accent-red);">SERVICES.</span></span></span>
+            </h2>
+          </div>
+          <p class="about-sub-copy gsap-reveal" style="max-width:380px;">
+            Precision design execution backed by React, Node.js, Express, MongoDB, Python, C++, and Java.
+          </p>
         </div>
 
-        <div class="journey-timeline">
-
-          <!-- Milestone 1 -->
-          <div class="timeline-card-item reveal">
-            <div class="glass-card timeline-content-box">
-              <div class="timeline-year-tag">2025 — THE BEGINNING</div>
-              <h3 class="timeline-item-title">Computer Science Foundations</h3>
-              <div class="timeline-item-subtitle">R.M.D. Engineering College</div>
-              <p>
-                Began B.E. Computer Science degree. Mastered foundational programming logic using C and Python, building algorithms and structural problem-solving skills.
-              </p>
+        <div class="services-grid">
+          <!-- 01 -->
+          <div class="service-tile">
+            <div class="service-tile-top">
+              <svg class="service-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18"/><line x1="3" y1="9" x2="21" y2="9"/><circle cx="15" cy="15" r="2.5"/></svg>
+              <span class="service-index">01</span>
+            </div>
+            <div>
+              <h3 class="service-title">Brand Identity</h3>
+              <p class="service-desc">Cohesive dark-minimal visual systems, typographic hierarchy, and unmistakable digital presence.</p>
             </div>
           </div>
 
-          <!-- Milestone 2 -->
-          <div class="timeline-card-item reveal delay-1">
-            <div class="glass-card timeline-content-box">
-              <div class="timeline-year-tag">2025 — WEB ENGINEERING</div>
-              <h3 class="timeline-item-title">Frontend Mastery &amp; Industry Certifications</h3>
-              <div class="timeline-item-subtitle">CodSoft &amp; Infosys Springboard</div>
-              <p>
-                Expanded into web engineering. Built responsive UI projects, completed CodSoft Web Developer Internship, and earned Infosys CSS3 and NPTEL Soft Skills certifications.
-              </p>
+          <!-- 02 -->
+          <div class="service-tile">
+            <div class="service-tile-top">
+              <svg class="service-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><polygon points="12 2 22 8.5 22 15.5 12 22 2 15.5 2 8.5 12 2"/><line x1="12" y1="22" x2="12" y2="12"/></svg>
+              <span class="service-index">02</span>
+            </div>
+            <div>
+              <h3 class="service-title">Creative Direction</h3>
+              <p class="service-desc">High-contrast art direction, layout choreography, and editorial pacing tailored to modern brands.</p>
             </div>
           </div>
 
-          <!-- Milestone 3 -->
-          <div class="timeline-card-item reveal">
-            <div class="glass-card timeline-content-box">
-              <div class="timeline-year-tag">2026 — FULL-STACK &amp; VOICE AI</div>
-              <h3 class="timeline-item-title">Full-Stack MERN &amp; Voice Automation</h3>
-              <div class="timeline-item-subtitle">Personal Projects &amp; Certifications</div>
-              <p>
-                Engineered Jarvis AI Voice Assistant in Python, built Job Application Tracker dashboard, developed MERN E-Commerce App, and earned Infosys Java Certification.
-              </p>
+          <!-- 03 -->
+          <div class="service-tile">
+            <div class="service-tile-top">
+              <svg class="service-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="4" width="20" height="16"/><path d="M8 4v16M2 10h6"/></svg>
+              <span class="service-index">03</span>
+            </div>
+            <div>
+              <h3 class="service-title">UI/UX Design</h3>
+              <p class="service-desc">Accessible, frictionless interfaces crafted around real user flows, responsiveness, and clarity.</p>
             </div>
           </div>
 
-          <!-- Milestone 4 -->
-          <div class="timeline-card-item reveal delay-1">
-            <div class="glass-card timeline-content-box">
-              <div class="timeline-year-tag">2026 — PRESENT</div>
-              <h3 class="timeline-item-title">Production Apps &amp; CodeAlpha/Thiranex Internships</h3>
-              <div class="timeline-item-subtitle">CodeAlpha &amp; Thiranex</div>
-              <p>
-                Served as Full-Stack Intern at CodeAlpha and Web Intern at Thiranex. Deployed Social Media Platform live on Vercel and crafted this modern portfolio website.
-              </p>
+          <!-- 04 -->
+          <div class="service-tile">
+            <div class="service-tile-top">
+              <svg class="service-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/><line x1="14" y1="4" x2="10" y2="20"/></svg>
+              <span class="service-index">04</span>
+            </div>
+            <div>
+              <h3 class="service-title">Digital Experiences</h3>
+              <p class="service-desc">End-to-end MERN stack platforms, interactive GSAP motion systems, and cloud-deployed applications.</p>
             </div>
           </div>
 
+          <!-- 05 -->
+          <div class="service-tile">
+            <div class="service-tile-top">
+              <svg class="service-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="9"/><path d="M12 3v18M3 12h18"/></svg>
+              <span class="service-index">05</span>
+            </div>
+            <div>
+              <h3 class="service-title">Graphic Design</h3>
+              <p class="service-desc">Swiss grid systems, brutalist poster compositions, and clean component tokenization.</p>
+            </div>
+          </div>
+
+          <!-- 06 -->
+          <div class="service-tile">
+            <div class="service-tile-top">
+              <svg class="service-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></svg>
+              <span class="service-index">06</span>
+            </div>
+            <div>
+              <h3 class="service-title">Visual Storytelling</h3>
+              <p class="service-desc">Guiding visitors seamlessly from introduction to action through scroll rhythm and visual contrast.</p>
+            </div>
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- CONTACT SECTION -->
-    <section id="contact" class="section" aria-label="Contact">
-      <div class="container">
-        <div class="section-header reveal">
-          <span class="section-tag">GET IN TOUCH</span>
-          <h2 class="section-title">Let's Build Something Meaningful Together.</h2>
-          <p class="section-subtitle">Available for internships, freelance web projects, and full-time software engineering roles.</p>
+    <!-- ======================================================================
+         SECTION 8 — TESTIMONIALS (17–18s)
+         ====================================================================== -->
+    <section class="testimonials-section" aria-label="Testimonials">
+      <div class="editorial-container testimonial-split">
+        <div class="testimonial-portrait-box gsap-reveal">
+          <img src="assets/editorial/testimonial-portrait.jpg" alt="Client &amp; Mentor Testimonial Portrait" loading="lazy" />
         </div>
 
-        <div class="contact-grid-wrapper">
+        <div class="gsap-reveal">
+          <span class="section-label" style="margin-bottom:2rem;">07 / ENDORSEMENTS</span>
+          <span class="testimonial-quote-mark" aria-hidden="true">“</span>
+          <blockquote class="testimonial-quote-text" id="testimonial-quote">
+            Praveen approaches full-stack architecture with an uncommon eye for visual rhythm and user psychology. His ability to turn complex workflows into sharp, responsive interfaces stands out immediately.
+          </blockquote>
 
-          <!-- Contact Details Info Cards -->
-          <div class="contact-info-box reveal">
-            <div class="glass-card contact-detail-card">
-              <div class="contact-icon-box">✉️</div>
-              <div class="contact-detail-text">
-                <p>Direct Email</p>
-                <h4><a href="mailto:praveen542spk@gmail.com" class="gradient-text">praveen542spk@gmail.com</a></h4>
-              </div>
+          <div class="testimonial-footer-row">
+            <div>
+              <div class="testimonial-author-name" id="testimonial-author">Arjun Menon</div>
+              <div class="testimonial-author-role" id="testimonial-role">Full-Stack Engineering Mentor · CodeAlpha Cohort</div>
             </div>
 
-            <div class="glass-card contact-detail-card">
-              <div class="contact-icon-box">📞</div>
-              <div class="contact-detail-text">
-                <p>Phone</p>
-                <h4><a href="tel:+916374060801" style="color:var(--text-main);">+91 63740 60801</a></h4>
-              </div>
-            </div>
-
-            <div class="glass-card contact-detail-card">
-              <div class="contact-icon-box">📍</div>
-              <div class="contact-detail-text">
-                <p>Location</p>
-                <h4>Thiruvallur, Tamil Nadu (Remote-friendly)</h4>
-              </div>
-            </div>
-
-            <div class="glass-card contact-detail-card">
-              <div class="contact-icon-box">⏱️</div>
-              <div class="contact-detail-text">
-                <p>Response Time</p>
-                <h4>Within 24 Hours</h4>
-              </div>
-            </div>
-
-            <div class="glass-card contact-detail-card">
-              <div class="contact-icon-box">🟢</div>
-              <div class="contact-detail-text">
-                <p>Status</p>
-                <h4 style="color:var(--accent-emerald);">Open to New Opportunities</h4>
-              </div>
-            </div>
-
-            <!-- Social Buttons -->
-            <div style="display:flex; gap:1rem; margin-top:0.5rem;">
-              <a href="https://github.com/praveen542spk-ship-it" target="_blank" rel="noopener noreferrer" class="btn btn-outline" style="flex:1;">GitHub 🐙</a>
-              <a href="https://www.linkedin.com/in/praveen-kumar-s-0bab05411" target="_blank" rel="noopener noreferrer" class="btn btn-outline" style="flex:1;">LinkedIn 💼</a>
+            <div class="testimonial-nav-btns">
+              <button class="testimonial-arrow-btn" id="testimonial-prev" aria-label="Previous Testimonial">←</button>
+              <button class="testimonial-arrow-btn" id="testimonial-next" aria-label="Next Testimonial">→</button>
             </div>
           </div>
-
-          <!-- Web3Forms Contact Form -->
-          <div class="reveal delay-1">
-            <div class="glass-card contact-form-card">
-              <h3 style="font-size:1.4rem; margin-bottom:0.5rem;">Send Me a Message</h3>
-              <p style="font-size:0.9rem; margin-bottom:1.5rem;">Fill out the form below and I'll get back to you promptly.</p>
-
-              <div id="form-success-box" class="form-success-box">
-                <div style="font-size:3rem; margin-bottom:0.5rem;">✓</div>
-                <h3>Message Sent Successfully!</h3>
-                <p>Thank you for reaching out. I'll respond within 24 hours.</p>
-              </div>
-
-              <form id="contact-form" action="https://api.web3forms.com/submit" method="POST" novalidate>
-                <!-- Web3Forms Access Key -->
-                <input type="hidden" name="access_key" value="6f220816-572b-4d86-8378-944d48b67dc6" />
-
-                <!-- Name -->
-                <div class="form-group">
-                  <label for="name" class="form-label">Full Name <abbr title="required">*</abbr></label>
-                  <input type="text" id="name" name="name" class="form-input" placeholder="Your Name" required />
-                  <span id="name-error" class="form-error"></span>
-                </div>
-
-                <!-- Email -->
-                <div class="form-group">
-                  <label for="email" class="form-label">Email Address <abbr title="required">*</abbr></label>
-                  <input type="email" id="email" name="email" class="form-input" placeholder="you@example.com" required />
-                  <span id="email-error" class="form-error"></span>
-                </div>
-
-                <!-- Project Type -->
-                <div class="form-group">
-                  <label for="project-type" class="form-label">Inquiry Type</label>
-                  <select id="project-type" name="project-type" class="form-select">
-                    <option value="" disabled selected hidden>Select inquiry type</option>
-                    <option value="fulltime">Full-Time / Internship Opportunity</option>
-                    <option value="webapp">Full-Stack Web Development</option>
-                    <option value="freelance">Freelance Project</option>
-                    <option value="other">General Message</option>
-                  </select>
-                </div>
-
-                <!-- Message -->
-                <div class="form-group">
-                  <label for="message" class="form-label">Message <abbr title="required">*</abbr></label>
-                  <textarea id="message" name="message" rows="4" class="form-textarea" placeholder="Tell me about your project or opportunity..." required></textarea>
-                  <span id="message-error" class="form-error"></span>
-                </div>
-
-                <button type="submit" class="btn btn-primary" style="width:100%;">
-                  Send Message <span>🚀</span>
-                </button>
-              </form>
-            </div>
-          </div>
-
         </div>
       </div>
+    </section>
+
+    <!-- ======================================================================
+         SECTION 9 — CONTACT SECTION (18–20s)
+         ====================================================================== -->
+    <section id="contact" class="contact-section" aria-label="Contact">
+      <div class="editorial-container contact-grid">
+        <div>
+          <span class="section-label gsap-reveal">08 / COLLABORATE</span>
+          <h2 class="contact-heading reveal-heading">
+            <span class="clip-mask"><span class="clip-line">LET'S CREATE</span></span>
+            <span class="clip-mask"><span class="clip-line"><span style="color:var(--accent-red);">SOMETHING.</span></span></span>
+          </h2>
+          <p class="contact-subtext gsap-reveal">
+            Available for software engineering internships, full-stack web builds, and creative frontend collaborations.
+          </p>
+
+          <div class="contact-direct-list gsap-reveal">
+            <div class="contact-direct-item">
+              <span>Email</span>
+              <a href="mailto:praveen542spk@gmail.com">praveen542spk@gmail.com</a>
+            </div>
+            <div class="contact-direct-item">
+              <span>Phone</span>
+              <a href="tel:+916374060801">+91 63740 60801</a>
+            </div>
+            <div class="contact-direct-item">
+              <span>Location</span>
+              <a href="#contact" style="pointer-events:none;">Thiruvallur, Tamil Nadu · India</a>
+            </div>
+          </div>
+        </div>
+
+        <form id="editorial-contact-form" class="editorial-form gsap-reveal" action="https://api.web3forms.com/submit" method="POST" novalidate>
+          <input type="hidden" name="access_key" value="6f220816-572b-4d86-8378-944d48b67dc6" />
+
+          <div class="form-field">
+            <label for="contact-name">Name</label>
+            <input type="text" id="contact-name" name="name" placeholder="Your Full Name" required />
+          </div>
+
+          <div class="form-field">
+            <label for="contact-email">Email</label>
+            <input type="email" id="contact-email" name="email" placeholder="you@company.com" required />
+          </div>
+
+          <div class="form-field">
+            <label for="contact-type">Project Type</label>
+            <select id="contact-type" name="project-type">
+              <option value="Full-Stack Web Application">Full-Stack Web Application</option>
+              <option value="UI/UX & Frontend Engineering">UI/UX &amp; Frontend Engineering</option>
+              <option value="Software Internship / Role">Software Internship / Role</option>
+              <option value="AI Automation / Python">AI Automation / Python</option>
+            </select>
+          </div>
+
+          <div class="form-field">
+            <label for="contact-message">Message</label>
+            <textarea id="contact-message" name="message" rows="4" placeholder="Tell me about your project, timeline, or opportunity..." required></textarea>
+          </div>
+
+          <div class="form-status-banner" id="form-status-banner"></div>
+
+          <button type="submit" id="editorial-submit-btn" class="form-submit-btn">
+            Send Inquiry <span>→</span>
+          </button>
+        </form>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         SECTION 10 — FOOTER AND CINEMATIC FINAL INTRO (20–23s)
+         ====================================================================== -->
+    <footer class="site-footer" aria-label="Footer">
+      <div class="editorial-container">
+        <div class="footer-top-grid">
+          <div>
+            <a href="#hero" class="brand-logo" style="font-size:2rem;">PRAVEEN<span class="brand-logo-sq"></span></a>
+            <p class="about-sub-copy" style="margin-top:0.85rem; max-width:300px;">
+              Creative Full-Stack Developer crafting editorial interfaces &amp; scalable software architecture.
+            </p>
+          </div>
+
+          <div>
+            <div class="footer-col-title">Navigation</div>
+            <ul class="footer-nav-list">
+              <li><a href="#hero">Home</a></li>
+              <li><a href="#about">About</a></li>
+              <li><a href="#work">Work</a></li>
+              <li><a href="#services">Services</a></li>
+              <li><a href="#contact">Contact</a></li>
+            </ul>
+          </div>
+
+          <div>
+            <div class="footer-col-title">Credentials</div>
+            <ul class="footer-nav-list">
+              <li><a href="resume.html" target="_blank">Printable Resume ↗</a></li>
+              <li><a href="#" data-open-vault>Certificates (10) ↗</a></li>
+              <li><a href="#" data-open-vault>Marksheets (04) ↗</a></li>
+              <li><a href="projects.html">All Projects ↗</a></li>
+            </ul>
+          </div>
+
+          <div>
+            <div class="footer-col-title">Social &amp; Direct</div>
+            <ul class="footer-nav-list">
+              <li><a href="mailto:praveen542spk@gmail.com">praveen542spk@gmail.com</a></li>
+              <li><a href="https://github.com/praveen542spk-ship-it" target="_blank" rel="noopener noreferrer">GitHub ↗</a></li>
+              <li><a href="https://www.linkedin.com/in/praveen-kumar-s-0bab05411" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a></li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="footer-bottom-row">
+          <span>© 2026 PRAVEEN KUMAR S. ALL RIGHTS RESERVED.</span>
+          <span>DESIGNED &amp; ENGINEERED IN INDIA</span>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Full-Screen Cinematic Finale -->
+    <section class="finale-section" aria-label="Brand Finale">
+      <img src="assets/editorial/finale-portrait.jpg" alt="Cinematic Crimson Backlit Portrait" class="finale-bg-portrait" loading="lazy" />
+      <div class="finale-crimson-overlay" aria-hidden="true"></div>
+
+      <div class="finale-brand-wrap">
+        <div class="finale-brand-title">
+          SPK STUDIO<span class="red-square"></span>
+        </div>
+        <p class="finale-subtitle">CRAFTING DIGITAL PRECISION — PRAVEEN KUMAR S</p>
+      </div>
+
+      <div class="finale-fade-bottom" aria-hidden="true"></div>
+      <a href="#hero" class="back-to-top-link">Back To Top ↑</a>
     </section>
 
   </main>
 
-  <!-- ==========================================================================
-     FOOTER
-     ========================================================================== -->
-  <footer class="site-footer">
-    <div class="container footer-content">
-      <div class="footer-copy">
-        &copy; <time datetime="2026">2026</time> <strong>PRAVEEN KUMAR S</strong>. Crafted with passion &amp; code 🚀
-      </div>
-
-      <div style="display:flex; align-items:center; gap:1.5rem;">
-        <div class="social-pills">
-          <a href="https://github.com/praveen542spk-ship-it" target="_blank" rel="noopener noreferrer" class="social-pill" aria-label="GitHub Profile" title="GitHub Profile">
-            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
-              <path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"></path>
-            </svg>
-          </a>
-          <a href="https://www.linkedin.com/in/praveen-kumar-s-0bab05411" target="_blank" rel="noopener noreferrer" class="social-pill" aria-label="LinkedIn Profile" title="LinkedIn Profile">
-            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
-              <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.46 10.9v8.37H9.25V10.9H6.46M7.86 6.74a1.63 1.63 0 1 0 0 3.26 1.63 1.63 0 0 0 0-3.26z"></path>
-            </svg>
-          </a>
-        </div>
-        <button id="back-to-top" class="back-to-top" aria-label="Back to top" title="Back to top">↑</button>
-      </div>
-    </div>
-  </footer>
-
-  <!-- Script -->
-  <!-- Certificate Verification Preview Modal -->
-  <div id="cert-modal" class="cert-modal-overlay" aria-hidden="true">
-    <div class="glass-card cert-modal-content">
-      <button class="cert-modal-close" onclick="closeCertModal()" aria-label="Close modal">✕</button>
-      
-      <div class="cert-modal-header-bar">
+  <!-- ========================================================================
+       CREDENTIALS VAULT MODAL (Preserves all 10 Certificates, 4 Marksheets, Resume)
+       ======================================================================== -->
+  <div class="vault-modal" id="credentials-vault-modal" aria-hidden="true" role="dialog" aria-label="Verified Credentials Vault">
+    <div class="vault-dialog">
+      <div class="vault-header">
         <div>
-          <span class="cert-modal-issuer-tag" id="cert-modal-issuer">Official Issuer</span>
-          <h3 class="cert-modal-title-text" id="cert-modal-title">Certificate Title</h3>
+          <span class="section-label">VERIFIED ARCHIVE</span>
+          <h3 style="font-family:var(--font-display); font-size:2.2rem; text-transform:uppercase; margin-top:0.35rem;">Certificates &amp; Marksheets</h3>
         </div>
+        <button class="vault-close-btn" id="vault-close-btn">Close ✕</button>
       </div>
 
-      <!-- Actual Certificate Image Preview Frame -->
-      <div class="cert-image-wrapper">
-        <img id="cert-modal-img" src="" alt="Official Certificate Preview" class="cert-image-preview" loading="lazy">
-      </div>
-
-      <!-- Certificate Action Buttons -->
-      <div class="cert-modal-footer-actions">
-        <a id="cert-pdf-download-btn" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm" style="flex:1; justify-content:center;">
-          Open Original PDF 📄
+      <div class="vault-grid">
+        <a href="resume.html" target="_blank" class="vault-item" style="border-color:var(--accent-red);">
+          <div>
+            <div class="vault-item-title">Formal Printable CV / Resume</div>
+            <div class="vault-item-sub">PRAVEEN KUMAR S · B.E. CSE (8.47 CGPA)</div>
+          </div>
+          <span class="vault-item-cta">Open ↗</span>
         </a>
-        <a id="cert-credly-btn" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm" style="display:none;">
-          Credly Badge ↗
+        <a href="assets/certificates/codealpha-certificate.pdf" target="_blank" class="vault-item">
+          <div>
+            <div class="vault-item-title">CodeAlpha Full-Stack Internship</div>
+            <div class="vault-item-sub">2026 · Internship Completion</div>
+          </div>
+          <span class="vault-item-cta">PDF ↗</span>
+        </a>
+        <a href="assets/certificates/codsoft-certificate.pdf" target="_blank" class="vault-item">
+          <div>
+            <div class="vault-item-title">CodSoft Web Developer Internship</div>
+            <div class="vault-item-sub">2025 · Internship Completion</div>
+          </div>
+          <span class="vault-item-cta">PDF ↗</span>
+        </a>
+        <a href="assets/certificates/thiranex-certificate.pdf" target="_blank" class="vault-item">
+          <div>
+            <div class="vault-item-title">Thiranex Web Developer Internship</div>
+            <div class="vault-item-sub">Jun 2026 · Internship Completion</div>
+          </div>
+          <span class="vault-item-cta">PDF ↗</span>
+        </a>
+        <a href="assets/certificates/codetantra-cpp.pdf" target="_blank" class="vault-item">
+          <div>
+            <div class="vault-item-title">CodeTantra — C++ Programming</div>
+            <div class="vault-item-sub">2026 · Certification</div>
+          </div>
+          <span class="vault-item-cta">PDF ↗</span>
+        </a>
+        <a href="assets/certificates/codetantra-dsa.pdf" target="_blank" class="vault-item">
+          <div>
+            <div class="vault-item-title">CodeTantra — Data Structures (DSA)</div>
+            <div class="vault-item-sub">2026 · Certification</div>
+          </div>
+          <span class="vault-item-cta">PDF ↗</span>
+        </a>
+        <a href="assets/certificates/codetantra-java.pdf" target="_blank" class="vault-item">
+          <div>
+            <div class="vault-item-title">CodeTantra — Java Programming</div>
+            <div class="vault-item-sub">2026 · Certification</div>
+          </div>
+          <span class="vault-item-cta">PDF ↗</span>
+        </a>
+        <a href="assets/certificates/codetantra-sdp.pdf" target="_blank" class="vault-item">
+          <div>
+            <div class="vault-item-title">CodeTantra — Skill Dev Program (SDP)</div>
+            <div class="vault-item-sub">2026 · Certification</div>
+          </div>
+          <span class="vault-item-cta">PDF ↗</span>
+        </a>
+        <a href="assets/certificates/mongodb-basics.pdf" target="_blank" class="vault-item">
+          <div>
+            <div class="vault-item-title">MongoDB — Basics for Students</div>
+            <div class="vault-item-sub">Jul 2026 · Credly Certification</div>
+          </div>
+          <span class="vault-item-cta">PDF ↗</span>
+        </a>
+        <a href="assets/certificates/mongodb-ai-strategy.pdf" target="_blank" class="vault-item">
+          <div>
+            <div class="vault-item-title">MongoDB — AI &amp; Resilient Strategy</div>
+            <div class="vault-item-sub">Jul 2026 · Credly Certification</div>
+          </div>
+          <span class="vault-item-cta">PDF ↗</span>
+        </a>
+        <a href="assets/certificates/infosys-css3.pdf" target="_blank" class="vault-item">
+          <div>
+            <div class="vault-item-title">Infosys Springboard — CSS3</div>
+            <div class="vault-item-sub">Nov 2025 · Certification</div>
+          </div>
+          <span class="vault-item-cta">PDF ↗</span>
+        </a>
+        <a href="assets/certificates/infosys-java.pdf" target="_blank" class="vault-item">
+          <div>
+            <div class="vault-item-title">Infosys Springboard — Java</div>
+            <div class="vault-item-sub">Feb 2026 · Certification</div>
+          </div>
+          <span class="vault-item-cta">PDF ↗</span>
+        </a>
+        <a href="assets/certificates/hp-life-ai-beginners.pdf" target="_blank" class="vault-item">
+          <div>
+            <div class="vault-item-title">HP LIFE — AI for Beginners</div>
+            <div class="vault-item-sub">Aug 2026 · Certification</div>
+          </div>
+          <span class="vault-item-cta">PDF ↗</span>
+        </a>
+        <a href="assets/certificates/nptel-certificate.pdf" target="_blank" class="vault-item">
+          <div>
+            <div class="vault-item-title">NPTEL — Soft Skills Development</div>
+            <div class="vault-item-sub">2025 · IIT/NPTEL</div>
+          </div>
+          <span class="vault-item-cta">PDF ↗</span>
+        </a>
+        <a href="assets/marksheets/college-sem2-marksheet.pdf" target="_blank" class="vault-item">
+          <div>
+            <div class="vault-item-title">B.E. CSE Semester 2 Marksheet</div>
+            <div class="vault-item-sub">8.73 GPA · R.M.D. Engineering College</div>
+          </div>
+          <span class="vault-item-cta">PDF ↗</span>
+        </a>
+        <a href="assets/marksheets/college-sem1-marksheet.pdf" target="_blank" class="vault-item">
+          <div>
+            <div class="vault-item-title">B.E. CSE Semester 1 Marksheet</div>
+            <div class="vault-item-sub">8.21 GPA · R.M.D. Engineering College</div>
+          </div>
+          <span class="vault-item-cta">PDF ↗</span>
+        </a>
+        <a href="assets/marksheets/hsc-12th-marksheet.pdf" target="_blank" class="vault-item">
+          <div>
+            <div class="vault-item-title">12th HSC State Board Marksheet</div>
+            <div class="vault-item-sub">532 / 600 (88.67%)</div>
+          </div>
+          <span class="vault-item-cta">PDF ↗</span>
+        </a>
+        <a href="assets/marksheets/sslc-10th-marksheet.pdf" target="_blank" class="vault-item">
+          <div>
+            <div class="vault-item-title">10th SSLC State Board Marksheet</div>
+            <div class="vault-item-sub">442 / 500 (88.40%)</div>
+          </div>
+          <span class="vault-item-cta">PDF ↗</span>
         </a>
       </div>
-
     </div>
   </div>
 
-  <!-- Command Palette Modal (Ctrl + K / Cmd + K) -->
-  <div id="cmd-palette" class="cmd-palette-overlay" aria-hidden="true">
-    <div class="cmd-palette-dialog">
-      <div class="cmd-input-wrapper">
-        <span class="cmd-input-icon">🔍</span>
-        <input type="text" id="cmd-input" class="cmd-input" placeholder="Type a command or search sections... (ESC to exit)" autocomplete="off" />
-      </div>
-      <div id="cmd-list" class="cmd-list">
-        <!-- Rendered dynamically by main.js -->
-      </div>
-      <div class="cmd-footer">
-        <span>Press <kbd style="font-family:var(--font-mono); background:rgba(255,255,255,0.1); padding:2px 6px; border-radius:4px;">ESC</kbd> to close</span>
-        <span>Keyboard Shortcut: <kbd style="font-family:var(--font-mono); background:rgba(255,255,255,0.1); padding:2px 6px; border-radius:4px;">Ctrl + K</kbd></span>
-      </div>
-    </div>
-  </div>
-
-  <!-- Feature 1: Embedded SPK AI Assistant Widget Launcher & Chat Dialog -->
-  <div class="jarvis-widget-launcher">
-    <button id="jarvis-trigger-btn" class="jarvis-trigger-btn" aria-label="Open SPK AI Assistant">
-      <span class="jarvis-pulse-dot"></span>
-      <span>🤖 SPK AI</span>
-    </button>
-  </div>
-
-  <div id="jarvis-chat-dialog" class="jarvis-chat-dialog" aria-hidden="true">
-    <div class="jarvis-chat-header">
-      <div class="jarvis-chat-title">
-        <span>🤖</span> SPK AI Assistant
-      </div>
-      <div style="display:flex; align-items:center; gap:0.5rem;">
-        <button id="jarvis-speech-toggle" class="jarvis-speech-toggle">🔇 Audio OFF</button>
-        <button id="jarvis-close-btn" style="background:transparent; border:none; color:var(--text-muted); cursor:pointer; font-size:1.1rem;">✕</button>
-      </div>
-    </div>
-    <div id="jarvis-chat-body" class="jarvis-chat-body">
-      <div class="jarvis-msg bot">
-        Greetings! I am SPK AI, Praveen's personal assistant. How can I help you today?
-      </div>
-    </div>
-    <div class="jarvis-quick-prompts">
-      <button class="jarvis-prompt-chip">10th Mark</button>
-      <button class="jarvis-prompt-chip">12th Mark</button>
-      <button class="jarvis-prompt-chip">College CGPA</button>
-      <button class="jarvis-prompt-chip">Top Projects</button>
-    </div>
-    <div class="jarvis-chat-input-row">
-      <input type="text" id="jarvis-input" class="jarvis-input" placeholder="Ask SPK AI anything (e.g. 10th mark, CGPA)..." autocomplete="off" />
-      <button id="jarvis-send-btn" class="jarvis-send-btn" aria-label="Send message">➔</button>
-    </div>
-  </div>
-
-  <!-- Feature 2: Cyberpunk Developer Terminal / CLI Mode Overlay -->
-  <div id="terminal-overlay" class="terminal-overlay" aria-hidden="true">
-    <div class="terminal-window">
-      <div class="terminal-header">
-        <div style="display:flex; align-items:center; gap:0.5rem;">
-          <span style="display:inline-block; width:10px; height:10px; border-radius:50%; background:#ef4444;"></span>
-          <span style="display:inline-block; width:10px; height:10px; border-radius:50%; background:#f59e0b;"></span>
-          <span style="display:inline-block; width:10px; height:10px; border-radius:50%; background:#10b981;"></span>
-          <span style="margin-left:0.5rem;">praveen@dev:~ (zsh)</span>
-        </div>
-        <button id="terminal-close-btn" style="background:transparent; border:none; color:var(--accent-emerald); cursor:pointer; font-size:1rem;">[ESC Close]</button>
-      </div>
-      <div id="terminal-body" class="terminal-body">
-        <div>Welcome to Praveen's Portfolio Interactive CLI System v2.0</div>
-        <div>Type <span style="color:#f59e0b;">help</span> for available commands or <span style="color:#f59e0b;">cat resume.json</span> to inspect candidate profile.</div>
-        <div style="margin-bottom:0.75rem;">----------------------------------------------------------------------</div>
-      </div>
-      <div style="padding:0.75rem 1.25rem; background:rgba(0,0,0,0.8); border-top:1px solid rgba(16,185,129,0.2);">
-        <div class="terminal-input-row">
-          <span class="terminal-prompt-text">praveen@dev:~$</span>
-          <input type="text" id="terminal-cli-input" class="terminal-cli-input" placeholder="Type a command (e.g. help, projects, cgpa)..." autocomplete="off" />
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- Feature 4: Recruiter Fast-Track Verification Inspector Modal -->
-  <div id="recruiter-overlay" class="recruiter-overlay" aria-hidden="true">
-    <div class="recruiter-dialog">
-      <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:1rem;">
-        <div>
-          <span class="section-tag" style="font-size:0.75rem;">VERIFIED CANDIDATE PROFILE</span>
-          <h3 style="font-size:1.3rem; font-family:var(--font-heading);">Executive Recruiter Inspector</h3>
-        </div>
-        <button id="recruiter-close-btn" style="background:transparent; border:none; color:var(--text-muted); cursor:pointer; font-size:1.2rem;">✕</button>
-      </div>
-
-      <div class="recruiter-summary-box">
-        <div><strong>CANDIDATE:</strong> PRAVEEN KUMAR S</div>
-        <div><strong>ROLE:</strong> Full-Stack Developer &amp; B.E. CSE Student (2nd Year)</div>
-        <div><strong>INSTITUTION:</strong> R.M.D. Engineering College (2025–Present)</div>
-        <div><strong>CUMULATIVE CGPA:</strong> 8.47 / 10 (Sem 1: 8.21 GPA | Sem 2: 8.73 GPA)</div>
-        <div><strong>ACADEMIC SCORES:</strong> 12th HSC: 532/600 (88.67%) | 10th SSLC: 442/500 (88.40%)</div>
-        <div><strong>CORE STACK:</strong> React.js, Node.js, Express, MongoDB, Python, Voice AI, C</div>
-      </div>
-
-      <div style="display:flex; gap:1rem; flex-wrap:wrap; margin-bottom:1.5rem;">
-        <a href="assets/marksheets/college-sem2-marksheet.pdf" target="_blank" class="btn btn-outline btn-sm">Sem 2 Marksheet PDF 📄</a>
-        <a href="assets/marksheets/college-sem1-marksheet.pdf" target="_blank" class="btn btn-outline btn-sm">Sem 1 Marksheet PDF 📄</a>
-        <a href="assets/marksheets/hsc-12th-marksheet.pdf" target="_blank" class="btn btn-outline btn-sm">12th Marksheet PDF 📄</a>
-        <a href="assets/marksheets/sslc-10th-marksheet.pdf" target="_blank" class="btn btn-outline btn-sm">10th Marksheet PDF 📄</a>
-      </div>
-
-      <div style="display:flex; gap:1rem;">
-        <button id="copy-recruiter-summary-btn" class="btn btn-primary" style="flex:1;">
-          📋 Copy Executive Summary to Clipboard
-        </button>
-      </div>
-    </div>
-  </div>
-
-  <!-- Feature 7: Adaptive Resume Builder Modal -->
-  <div id="adaptive-resume-overlay" class="custom-overlay" aria-hidden="true">
-    <div class="custom-modal-dialog" style="max-width: 850px;">
-      <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:1.25rem;">
-        <div>
-          <span class="section-tag" style="font-size:0.75rem;">ROLE-BASED RESUME BUILDER</span>
-          <h3 style="font-size:1.4rem; font-family:var(--font-heading);">Build My Resume by Target Role</h3>
-        </div>
-        <button id="adaptive-resume-close-btn" class="modal-close-btn">✕</button>
-      </div>
-
-      <div style="margin-bottom: 1.25rem;">
-        <label style="font-size: 0.85rem; color: var(--text-muted); display: block; margin-bottom: 0.5rem;">Select Target Recruiter / Hiring Role:</label>
-        <div class="role-selector-btns" style="display: flex; gap: 0.6rem; flex-wrap: wrap;">
-          <button class="btn btn-outline btn-sm role-btn active" data-role="fullstack">🚀 Full-Stack Software Engineer</button>
-          <button class="btn btn-outline btn-sm role-btn" data-role="frontend">⚛️ Frontend Developer</button>
-          <button class="btn btn-outline btn-sm role-btn" data-role="backend">⚙️ Backend &amp; API Developer</button>
-          <button class="btn btn-outline btn-sm role-btn" data-role="ai">🤖 AI &amp; Python Engineer</button>
-        </div>
-      </div>
-
-      <div id="adaptive-resume-preview" class="glass-card" style="padding: 1.5rem; max-height: 480px; overflow-y: auto; background: rgba(0,0,0,0.3); border: 1px solid var(--border-color);">
-        <!-- Dynamically rendered via JS -->
-      </div>
-
-      <div style="display:flex; gap:1rem; margin-top: 1.25rem; flex-wrap: wrap;">
-        <button id="copy-adaptive-resume-btn" class="btn btn-primary" style="flex:1;">📋 Copy Tailored Resume Text</button>
-        <a href="resume.html?v=2.0" target="_blank" class="btn btn-outline">📄 Open Full Printable Resume Page ↗</a>
-      </div>
-    </div>
-  </div>
-
-  <!-- Feature 9: Project Laboratory Pipeline Modal -->
-  <div id="project-lab-overlay" class="custom-overlay" aria-hidden="true">
-    <div class="custom-modal-dialog" style="max-width: 900px;">
-      <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:1.25rem;">
-        <div>
-          <span class="section-tag" style="font-size:0.75rem;">INTERACTIVE PROJECT LABORATORY</span>
-          <h3 id="project-lab-title" style="font-size:1.4rem; font-family:var(--font-heading);">Project Architecture Breakdown</h3>
-        </div>
-        <button id="project-lab-close-btn" class="modal-close-btn">✕</button>
-      </div>
-
-      <!-- 7-Stage Pipeline Tabs -->
-      <div class="lab-pipeline-tabs" style="display: flex; gap: 0.5rem; flex-wrap: wrap; margin-bottom: 1.25rem;">
-        <button class="lab-tab-btn active" data-stage="problem">1. Problem</button>
-        <button class="lab-tab-btn" data-stage="idea">2. Idea</button>
-        <button class="lab-tab-btn" data-stage="technology">3. Technology</button>
-        <button class="lab-tab-btn" data-stage="design">4. Design</button>
-        <button class="lab-tab-btn" data-stage="development">5. Development</button>
-        <button class="lab-tab-btn" data-stage="testing">6. Testing</button>
-        <button class="lab-tab-btn" data-stage="result">7. Result</button>
-      </div>
-
-      <div id="project-lab-stage-content" class="glass-card" style="padding: 1.5rem; min-height: 240px; background: rgba(0,0,0,0.3); border: 1px solid var(--border-color);">
-        <!-- Dynamically rendered via JS -->
-      </div>
-
-      <div style="display:flex; gap:1rem; margin-top: 1.25rem; justify-content: space-between; align-items: center; flex-wrap: wrap;">
-        <div id="project-lab-tech-tags" style="display: flex; gap: 0.5rem; flex-wrap: wrap;"></div>
-        <div style="display: flex; gap: 0.75rem;">
-          <a id="project-lab-github-link" href="#" target="_blank" class="btn btn-outline btn-sm">GitHub Repo 🐙</a>
-          <a id="project-lab-demo-link" href="#" target="_blank" class="btn btn-primary btn-sm">Live Demo 🚀</a>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- Feature 10: Full-Screen 3D Interactive Explore Mode Overlay -->
-  <div id="explore-mode-overlay" class="explore-mode-overlay" aria-hidden="true">
-    <div class="explore-mode-header">
-      <div style="display:flex; align-items:center; gap:0.75rem;">
-        <span style="font-size:1.4rem;">🌌</span>
-        <div>
-          <h3 style="font-size:1.1rem; font-family:var(--font-heading); color:#fff;">Full-Screen Digital Explore Environment</h3>
-          <p style="font-size:0.75rem; color:var(--text-muted);">Orbit, click, and inspect Praveen's interactive profile universe.</p>
-        </div>
-      </div>
-      <div style="display:flex; gap:0.75rem; align-items:center;">
-        <div class="explore-filter-group" style="display:flex; gap:0.4rem;">
-          <button class="btn btn-outline btn-sm explore-filter-btn active" data-filter="all">All</button>
-          <button class="btn btn-outline btn-sm explore-filter-btn" data-filter="projects">Projects</button>
-          <button class="btn btn-outline btn-sm explore-filter-btn" data-filter="skills">Skills</button>
-          <button class="btn btn-outline btn-sm explore-filter-btn" data-filter="certs">Certs</button>
-        </div>
-        <button id="explore-mode-close-btn" class="modal-close-btn" style="font-size:1rem; padding:0.4rem 0.8rem;">✕ Close [ESC]</button>
-      </div>
-    </div>
-    <canvas id="explore-3d-canvas" style="width:100%; height:100%; display:block; cursor:grab;"></canvas>
-    <div id="explore-node-card-preview" class="explore-node-preview glass-card" style="display:none;"></div>
-  </div>
-
-  <!-- Feature 4: Time Machine Floating Journey Controller -->
-  <div id="time-machine-bar" class="time-machine-bar glass-card" style="display:none;">
-    <div style="font-size:0.8rem; font-family:var(--font-heading); color:var(--accent-purple); display:flex; align-items:center; gap:0.4rem; margin-bottom:0.4rem;">
-      <span>⏳ Time Machine Timeline</span>
-      <span id="time-machine-year-label" style="color:#fff; font-weight:700; background:rgba(168,85,247,0.2); padding:0.1rem 0.5rem; border-radius:var(--radius-full); border:1px solid rgba(168,85,247,0.4);">2026 (All Records)</span>
-    </div>
-    <div style="display:flex; gap:0.5rem; align-items:center;">
-      <button class="btn btn-outline btn-sm tm-year-btn" data-year="2024">2024</button>
-      <button class="btn btn-outline btn-sm tm-year-btn" data-year="2025">2025</button>
-      <button class="btn btn-outline btn-sm tm-year-btn active" data-year="2026">2026</button>
-      <button id="tm-close-btn" class="modal-close-btn" style="width:24px; height:24px; font-size:0.75rem;" title="Close Time Machine">✕</button>
-    </div>
-  </div>
-
-  <!-- Feature 1: Infinite Spatial Canvas Overlay -->
-  <div id="infinite-canvas-overlay" class="infinite-canvas-overlay" aria-hidden="true">
-    <div class="infinite-canvas-controls">
-      <div style="display:flex; align-items:center; gap:0.5rem;">
-        <span style="font-size:1.2rem;">🌌</span>
-        <div>
-          <h4 style="font-size:0.95rem; font-family:var(--font-heading); color:#fff; margin:0;">Infinite Zoomable Canvas</h4>
-          <p style="font-size:0.7rem; color:var(--text-muted); margin:0;">Drag canvas to pan • Scroll wheel to zoom in/out</p>
-        </div>
-      </div>
-      <div style="display:flex; gap:0.5rem; align-items:center;">
-        <button id="canvas-zoom-in" class="btn btn-outline btn-sm">🔍 +</button>
-        <button id="canvas-zoom-out" class="btn btn-outline btn-sm">🔍 -</button>
-        <button id="canvas-zoom-reset" class="btn btn-outline btn-sm">🎯 Center</button>
-        <button id="infinite-canvas-close-btn" class="btn btn-primary btn-sm">Exit Explore Mode ✕</button>
-      </div>
-    </div>
-    <div id="infinite-canvas-viewport" class="infinite-canvas-viewport">
-      <div id="infinite-canvas-world" class="infinite-canvas-world">
-        <!-- Spatial Nodes will be rendered here dynamically -->
-      </div>
-    </div>
-  </div>
-
-  <!-- Feature 7: Portfolio Story Engine Modal -->
-  <div id="story-engine-overlay" class="custom-overlay" aria-hidden="true">
-    <div class="custom-modal-dialog" style="max-width: 680px;">
-      <div style="display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid var(--border-color); padding-bottom:1rem; margin-bottom:1.25rem;">
-        <div style="display:flex; align-items:center; gap:0.5rem;">
-          <span style="font-size:1.3rem;">📖</span>
-          <h3 id="story-engine-title" style="font-size:1.2rem; font-family:var(--font-heading); color:#fff; margin:0;">Portfolio Story Pipeline</h3>
-        </div>
-        <button id="story-engine-close-btn" class="modal-close-btn">✕</button>
-      </div>
-      <div id="story-engine-content" style="display:flex; flex-direction:column; gap:1rem;">
-        <!-- Story steps rendered dynamically -->
-      </div>
-    </div>
-  </div>
-
-  <!-- Feature 8: Trace Any Skill Modal -->
-  <div id="trace-skill-overlay" class="custom-overlay" aria-hidden="true">
-    <div class="custom-modal-dialog" style="max-width: 780px;">
-      <div style="display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid var(--border-color); padding-bottom:1rem; margin-bottom:1.25rem;">
-        <div style="display:flex; align-items:center; gap:0.5rem;">
-          <span style="font-size:1.3rem;">📍</span>
-          <h3 id="trace-skill-title" style="font-size:1.2rem; font-family:var(--font-heading); color:#fff; margin:0;">Trace Skill Journey</h3>
-        </div>
-        <button id="trace-skill-close-btn" class="modal-close-btn">✕</button>
-      </div>
-      <div class="skill-trace-buttons" style="display: flex; gap: 0.5rem; flex-wrap: wrap; margin-bottom: 1.25rem;">
-        <button class="btn btn-outline btn-sm skill-trace-modal-btn active" data-skill="python">🐍 Python</button>
-        <button class="btn btn-outline btn-sm skill-trace-modal-btn" data-skill="react">⚛️ React</button>
-        <button class="btn btn-outline btn-sm skill-trace-modal-btn" data-skill="java">☕ Java</button>
-        <button class="btn btn-outline btn-sm skill-trace-modal-btn" data-skill="sql">🗄️ SQL</button>
-        <button class="btn btn-outline btn-sm skill-trace-modal-btn" data-skill="javascript">🟨 JavaScript</button>
-      </div>
-      <div id="trace-skill-stepper-modal" style="display:grid; grid-template-columns:repeat(auto-fit, minmax(220px, 1fr)); gap:1rem;">
-        <!-- Dynamically rendered steps -->
-      </div>
-    </div>
-  </div>
-
-  <!-- Feature 10: "Break The Website" Floating Reset Button -->
-  <button id="break-layout-reset-btn" class="btn btn-primary" style="display:none; position:fixed; bottom:2rem; right:2rem; z-index:12500; box-shadow:0 10px 30px rgba(239,68,68,0.5);">
-    🔄 Reset Layout
-  </button>
-
-  <!-- Floating Back to Top Button -->
-  <button id="back-to-top" aria-label="Back to top" title="Back to top">↑</button>
-
-  <script src="js/main.js?v=35.0"></script>
+  <!-- Vendor Motion Libraries (Locally Installed in js/vendor/) -->
+  <script src="js/vendor/lenis.min.js"></script>
+  <script src="js/vendor/gsap.min.js"></script>
+  <script src="js/vendor/ScrollTrigger.min.js"></script>
+  <script src="js/main.js?v=40.0"></script>
 </body>
 </html>
