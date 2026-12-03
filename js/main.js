@@ -203,13 +203,43 @@ document.addEventListener('DOMContentLoaded', () => {
 
     const heroLines = document.querySelectorAll('.hero-section .clip-line');
     if (heroLines.length) {
-      gsap.set(heroLines, { yPercent: 115 });
-      tl.to(heroLines, {
+      const chars = [];
+      heroLines.forEach((line) => {
+        const square = line.querySelector('.red-square');
+        const text = line.textContent.trim();
+        line.textContent = '';
+        for (const ch of text) {
+          const span = document.createElement('span');
+          span.className = 'hero-char';
+          span.textContent = ch === ' ' ? '\u00A0' : ch;
+          line.appendChild(span);
+          chars.push(span);
+        }
+        if (square) line.appendChild(square);
+      });
+
+      gsap.set(chars, { yPercent: 120, rotateX: -35, opacity: 0 });
+      tl.to(chars, {
         yPercent: 0,
-        duration: 1.05,
-        stagger: 0.11,
-        clearProps: 'transform'
+        rotateX: 0,
+        opacity: 1,
+        duration: 0.9,
+        stagger: 0.032,
+        ease: 'power4.out',
+        clearProps: 'transform,opacity'
       }, '-=0.35');
+
+      const heroSquare = document.querySelector('.hero-display-name .red-square');
+      if (heroSquare) {
+        gsap.set(heroSquare, { scale: 0, opacity: 0 });
+        tl.to(heroSquare, {
+          scale: 1,
+          opacity: 1,
+          duration: 0.55,
+          ease: 'back.out(2.2)',
+          clearProps: 'transform,opacity'
+        }, '-=0.45');
+      }
     }
 
     const heroFadeEls = document.querySelectorAll('.hero-stagger');
