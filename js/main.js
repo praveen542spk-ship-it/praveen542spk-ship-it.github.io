@@ -619,6 +619,13 @@ document.addEventListener('DOMContentLoaded', () => {
       pdf: 'assets/certificates/hp-life-ai-beginners.pdf'
     },
     {
+      tag: 'JUL–OCT 2026 · IIT / NPTEL',
+      title: 'NPTEL — Cloud Computing',
+      issuer: 'NPTEL · 12-Week Course · 4 Credits (Roll: NPTEL26CS150S585126007)',
+      desc: 'Completed 12-week NPTEL Cloud Computing certification with 60% consolidated score covering cloud architecture, virtualization, and distributed systems.',
+      pdf: 'assets/certificates/nptel-cc.pdf'
+    },
+    {
       tag: '2025 · IIT / NPTEL',
       title: 'NPTEL — Soft Skills Development',
       issuer: 'National Programme on Technology Enhanced Learning',
