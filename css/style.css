@@ -1897,6 +1897,32 @@ ul {
   justify-content: center;
 }
 
+/* Dramatic Crimson Color Aura Behind B&W Portrait */
+.finale-section::before {
+  content: '';
+  position: absolute;
+  inset: -10%;
+  background:
+    radial-gradient(circle at 50% 44%, rgba(255, 48, 40, 0.62) 0%, rgba(143, 23, 23, 0.45) 34%, rgba(9, 9, 9, 0) 68%),
+    radial-gradient(circle at 26% 62%, rgba(255, 48, 40, 0.22) 0%, transparent 45%),
+    radial-gradient(circle at 74% 38%, rgba(143, 23, 23, 0.28) 0%, transparent 45%);
+  mix-blend-mode: color;
+  z-index: 2;
+  pointer-events: none;
+  animation: finaleCrimsonPulse 6s ease-in-out infinite alternate;
+}
+
+@keyframes finaleCrimsonPulse {
+  0% {
+    opacity: 0.72;
+    transform: scale(0.98);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1.06);
+  }
+}
+
 .finale-bg-portrait {
   position: absolute;
   inset: 0;
@@ -1905,15 +1931,17 @@ ul {
   object-fit: cover;
   object-position: center 15%;
   will-change: transform, opacity;
-  filter: grayscale(100%) contrast(1.12) brightness(1.08);
+  filter: grayscale(100%) contrast(1.16) brightness(1.08);
+  z-index: 1;
 }
 
 .finale-crimson-overlay {
   position: absolute;
   inset: 0;
+  z-index: 2;
   background:
-    radial-gradient(circle at 50% 35%, rgba(255, 255, 255, 0) 35%, rgba(9, 9, 9, 0.85) 88%, #090909 100%),
-    linear-gradient(180deg, rgba(9, 9, 9, 0.35) 0%, rgba(9, 9, 9, 0) 22%, rgba(9, 9, 9, 0.2) 68%, #090909 100%);
+    radial-gradient(circle at 50% 44%, rgba(255, 48, 40, 0.22) 0%, rgba(143, 23, 23, 0.16) 36%, rgba(9, 9, 9, 0.86) 85%, #090909 100%),
+    linear-gradient(180deg, rgba(9, 9, 9, 0.38) 0%, rgba(9, 9, 9, 0) 24%, rgba(9, 9, 9, 0.22) 68%, #090909 100%);
   pointer-events: none;
 }
 
@@ -1935,6 +1963,11 @@ ul {
   display: inline-flex;
   align-items: baseline;
   justify-content: center;
+  text-shadow: 0 10px 44px rgba(255, 48, 40, 0.28), 0 0 70px rgba(143, 23, 23, 0.42);
+}
+
+.finale-brand-title .red-square {
+  box-shadow: 0 0 26px rgba(255, 48, 40, 0.85);
 }
 
 .finale-subtitle {
@@ -1943,7 +1976,8 @@ ul {
   font-size: 0.78rem;
   letter-spacing: 0.24em;
   text-transform: uppercase;
-  color: rgba(255, 255, 255, 0.72);
+  color: rgba(255, 255, 255, 0.82);
+  text-shadow: 0 2px 16px rgba(255, 48, 40, 0.35);
 }
 
 .finale-fade-bottom {
