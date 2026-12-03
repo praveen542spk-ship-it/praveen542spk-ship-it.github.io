@@ -1879,17 +1879,17 @@ ul {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: center;
+  object-position: center 15%;
   will-change: transform, opacity;
-  filter: contrast(1.1) saturate(1.15);
+  filter: grayscale(100%) contrast(1.12) brightness(1.08);
 }
 
 .finale-crimson-overlay {
   position: absolute;
   inset: 0;
   background:
-    radial-gradient(circle at center, rgba(255, 48, 40, 0.18) 0%, rgba(9, 9, 9, 0.78) 72%, #090909 100%),
-    linear-gradient(180deg, #090909 0%, rgba(9, 9, 9, 0.25) 30%, rgba(9, 9, 9, 0.25) 70%, #090909 100%);
+    radial-gradient(circle at 50% 35%, rgba(255, 255, 255, 0) 35%, rgba(9, 9, 9, 0.85) 88%, #090909 100%),
+    linear-gradient(180deg, rgba(9, 9, 9, 0.35) 0%, rgba(9, 9, 9, 0) 22%, rgba(9, 9, 9, 0.2) 68%, #090909 100%);
   pointer-events: none;
 }
 
@@ -1898,6 +1898,7 @@ ul {
   z-index: 3;
   text-align: center;
   padding: 0 var(--gutter);
+  margin-top: clamp(7rem, 20vh, 14rem);
 }
 
 .finale-brand-title {
