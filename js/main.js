@@ -102,41 +102,62 @@ document.addEventListener('DOMContentLoaded', () => {
   updateScrollUI();
 
   /* --------------------------------------------------------------------------
-     4. SUBTLE EDITORIAL CURSOR INTERACTION
+     4. TINY PINK HEARTS CURSOR TRAIL (ON MOVE & CLICK)
      -------------------------------------------------------------------------- */
-  const cursorDot = document.getElementById('cursor-dot');
-  const cursorRing = document.getElementById('cursor-ring');
+  const heartPalette = ['#FF6B9E', '#FF8FB1', '#FF4D88', '#FFA3C4'];
+  let lastHeartX = -999;
+  let lastHeartY = -999;
+  let lastHeartTime = 0;
 
-  if (cursorDot && cursorRing && window.matchMedia('(hover: hover)').matches) {
-    let mouseX = -100, mouseY = -100;
-    let ringX = -100, ringY = -100;
+  const spawnPinkHeart = (x, y, isBurst = false) => {
+    const heart = document.createElement('span');
+    heart.className = 'pink-heart-particle';
+    const size = isBurst ? 8 + Math.random() * 5 : 6 + Math.random() * 4;
+    const color = heartPalette[Math.floor(Math.random() * heartPalette.length)];
+    const angle = isBurst ? Math.random() * Math.PI * 2 : (-Math.PI / 2) + (Math.random() - 0.5) * 1.1;
+    const dist = isBurst ? 18 + Math.random() * 26 : 14 + Math.random() * 16;
+    const dx = Math.cos(angle) * dist;
+    const dy = Math.sin(angle) * dist - (isBurst ? 8 : 10);
+    const rot = (Math.random() - 0.5) * 28;
+    const rotEnd = rot + (Math.random() - 0.5) * 32;
+    const dur = isBurst ? 620 + Math.random() * 240 : 560 + Math.random() * 220;
 
-    window.addEventListener('mousemove', (e) => {
-      mouseX = e.clientX;
-      mouseY = e.clientY;
-      cursorDot.style.opacity = '1';
-      cursorRing.style.opacity = '1';
-      cursorDot.style.transform = `translate3d(${mouseX}px, ${mouseY}px, 0) translate(-50%, -50%)`;
-    }, { passive: true });
+    heart.style.left = `${x}px`;
+    heart.style.top = `${y}px`;
+    heart.style.width = `${size}px`;
+    heart.style.height = `${size}px`;
+    heart.style.setProperty('--heart-dx', `${dx.toFixed(1)}px`);
+    heart.style.setProperty('--heart-dy', `${dy.toFixed(1)}px`);
+    heart.style.setProperty('--heart-rot', `${rot.toFixed(1)}deg`);
+    heart.style.setProperty('--heart-rot-end', `${rotEnd.toFixed(1)}deg`);
+    heart.style.setProperty('--heart-scale', isBurst ? '1.1' : '0.95');
+    heart.style.setProperty('--heart-dur', `${dur.toFixed(0)}ms`);
 
-    const renderCursor = () => {
-      ringX += (mouseX - ringX) * 0.16;
-      ringY += (mouseY - ringY) * 0.16;
-      cursorRing.style.transform = `translate3d(${ringX}px, ${ringY}px, 0) translate(-50%, -50%)`;
-      requestAnimationFrame(renderCursor);
-    };
-    requestAnimationFrame(renderCursor);
+    heart.innerHTML = `<svg viewBox="0 0 24 24" width="100%" height="100%" fill="${color}" aria-hidden="true"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>`;
+    document.body.appendChild(heart);
 
-    document.querySelectorAll('a, button, input, select, textarea, .process-row, .service-tile').forEach((el) => {
-      el.addEventListener('mouseenter', () => cursorRing.classList.add('is-hover'));
-      el.addEventListener('mouseleave', () => cursorRing.classList.remove('is-hover'));
-    });
+    setTimeout(() => {
+      heart.remove();
+    }, dur + 40);
+  };
 
-    document.querySelectorAll('.project-media-box').forEach((card) => {
-      card.addEventListener('mouseenter', () => cursorRing.classList.add('is-view'));
-      card.addEventListener('mouseleave', () => cursorRing.classList.remove('is-view'));
-    });
-  }
+  window.addEventListener('mousemove', (e) => {
+    const now = performance.now();
+    const dist = Math.hypot(e.clientX - lastHeartX, e.clientY - lastHeartY);
+    if (now - lastHeartTime > 36 && dist > 12) {
+      lastHeartX = e.clientX;
+      lastHeartY = e.clientY;
+      lastHeartTime = now;
+      spawnPinkHeart(e.clientX, e.clientY, false);
+    }
+  }, { passive: true });
+
+  window.addEventListener('pointerdown', (e) => {
+    const count = 6;
+    for (let i = 0; i < count; i++) {
+      spawnPinkHeart(e.clientX, e.clientY, true);
+    }
+  }, { passive: true });
 
   /* --------------------------------------------------------------------------
      5. PRELOADER & HERO ENTRANCE CHOREOGRAPHY
