@@ -423,6 +423,11 @@ document.addEventListener('DOMContentLoaded', () => {
     if (!vaultModal) return;
     vaultModal.classList.toggle('is-open', open);
     vaultModal.setAttribute('aria-hidden', open ? 'false' : 'true');
+    document.documentElement.style.overflow = open ? 'hidden' : '';
+    if (open) {
+      const dialog = vaultModal.querySelector('.vault-dialog');
+      if (dialog) dialog.scrollTop = 0;
+    }
     if (lenis) {
       open ? lenis.stop() : lenis.start();
     }

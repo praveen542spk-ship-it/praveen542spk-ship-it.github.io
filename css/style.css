@@ -1979,9 +1979,25 @@ ul {
   max-width: 960px;
   max-height: 86vh;
   overflow-y: auto;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: thin;
+  scrollbar-color: var(--accent-red) var(--bg-primary);
   background: var(--bg-secondary);
   border: 1px solid var(--border-strong);
   padding: clamp(1.5rem, 3vw, 2.75rem);
+}
+
+.vault-dialog::-webkit-scrollbar {
+  width: 6px;
+}
+
+.vault-dialog::-webkit-scrollbar-track {
+  background: var(--bg-primary);
+}
+
+.vault-dialog::-webkit-scrollbar-thumb {
+  background: var(--accent-red);
 }
 
 .vault-header {
