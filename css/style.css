@@ -17,7 +17,7 @@
   --accent-red: #FF3028;
   --dark-red: #8F1717;
   --text-primary: #FFFFFF;
-  --text-secondary: #999999;
+  --text-secondary: #B3B3B3;
   --border-hairline: rgba(255, 255, 255, 0.14);
   --border-strong: rgba(255, 255, 255, 0.28);
   --border-red: rgba(255, 48, 40, 0.45);
@@ -46,7 +46,7 @@ html {
   font-size: 16px;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-  overflow-x: hidden;
+  overflow-x: clip;
 }
 
 html.lenis, html.lenis body {
@@ -66,8 +66,31 @@ body {
   color: var(--text-primary);
   font-family: var(--font-body);
   line-height: 1.6;
-  overflow-x: hidden;
+  overflow-x: clip;
   selection-background-color: var(--accent-red);
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent-red);
+  outline-offset: 3px;
+}
+
+.skip-to-content {
+  position: fixed;
+  top: -100%;
+  left: 1rem;
+  z-index: 10000;
+  padding: 0.7rem 1.2rem;
+  background: var(--accent-red);
+  color: #FFFFFF;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.skip-to-content:focus {
+  top: 1rem;
 }
 
 ::selection {
@@ -2065,6 +2088,158 @@ ul {
   letter-spacing: 0.1em;
 }
 
+.vault-section-heading {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--accent-red);
+  margin: 1.75rem 0 0.85rem;
+  padding-bottom: 0.45rem;
+  border-bottom: 1px solid var(--border-hairline);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.vault-section-heading:first-of-type {
+  margin-top: 0;
+}
+
+/* ==========================================================================
+   PROJECT CASE STUDY PAGES
+   ========================================================================== */
+.case-study-hero {
+  padding: clamp(7rem, 11vw, 9.5rem) 0 clamp(3rem, 5vw, 4.5rem);
+  border-bottom: 1px solid var(--border-hairline);
+}
+
+.case-study-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.5rem;
+  margin-top: 2.5rem;
+}
+
+.case-study-block {
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-hairline);
+  border-top: 2px solid var(--accent-red);
+  padding: clamp(1.5rem, 3vw, 2.25rem);
+}
+
+.case-study-block h2 {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--accent-red);
+  margin-bottom: 0.85rem;
+}
+
+.case-study-block p,
+.case-study-block li {
+  font-size: 0.96rem;
+  color: var(--text-secondary);
+  line-height: 1.7;
+}
+
+.case-study-block ul {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.case-study-block li::before {
+  content: '— ';
+  color: var(--accent-red);
+}
+
+.case-study-banner {
+  margin-top: 2.5rem;
+  border: 1px solid var(--border-hairline);
+  overflow: hidden;
+  aspect-ratio: 16 / 9;
+  background: var(--bg-secondary);
+}
+
+.case-study-banner img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.case-study-hero-media {
+  margin-bottom: 2rem;
+  border: 1px solid var(--border-hairline);
+  overflow: hidden;
+  aspect-ratio: 16 / 9;
+  max-height: 540px;
+  width: 100%;
+  background: var(--bg-secondary);
+}
+
+.case-study-hero-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.case-study-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin-bottom: 2.5rem;
+}
+
+.case-study-kicker {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--accent-red);
+  margin-bottom: 0.5rem;
+}
+
+.case-study-subhead {
+  font-family: var(--font-display);
+  font-size: 1.75rem;
+  line-height: 1.05;
+  text-transform: uppercase;
+  color: #FFFFFF;
+  margin-bottom: 0.85rem;
+}
+
+.case-study-copy {
+  font-size: 0.98rem;
+  color: var(--text-secondary);
+  line-height: 1.72;
+}
+
+.case-study-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+  margin-top: 0.5rem;
+}
+
+.case-study-tag {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 0.38rem 0.75rem;
+  border: 1px solid var(--border-strong);
+  background: var(--bg-primary);
+  color: #FFFFFF;
+}
+
+.case-study-highlight {
+  grid-column: 1 / -1;
+  border-color: rgba(255, 48, 40, 0.35);
+}
+
 /* ==========================================================================
    RESPONSIVE BREAKPOINTS (Desktop-First 16:9 down to Mobile)
    ========================================================================== */
@@ -2117,7 +2292,8 @@ ul {
   .testimonial-split,
   .contact-grid,
   .footer-top-grid,
-  .vault-grid {
+  .vault-grid,
+  .case-study-grid {
     grid-template-columns: 1fr;
   }
   .cert-spotlight-watermark {
